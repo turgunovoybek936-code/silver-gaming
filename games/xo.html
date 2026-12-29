@@ -3,32 +3,42 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>XO Arena - Silver Gaming</title>
+<title>XO Online Arena - Silver Gaming</title>
+<script>
+const s1=document.createElement('script');s1.src='https://telegram.org'+'/js/telegram-web-app.js';document.head.appendChild(s1);
+</script>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
-body{background:radial-gradient(circle at 50% 0%,#1b357a 0%,#08112b 50%,#030714 100%);color:#fff;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:18px;overflow:hidden}
+*{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,sans-serif;-webkit-tap-highlight-color:transparent}
+body{background:radial-gradient(circle at 50% 0%,#1b357a 0%,#08112b 50%,#030714 100%);color:#fff;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:14px;overflow-x:hidden}
 .top{width:100%;display:flex;justify-content:space-between;align-items:center;z-index:2}
-.pill{background:rgba(255,255,255,.07);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.15);color:#fff;padding:8px 14px;border-radius:14px;font-weight:700;font-size:12px;text-decoration:none;cursor:pointer}
-.mode-box{width:100%;max-width:350px;background:rgba(15,27,61,.65);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.14);border-radius:28px;padding:24px 20px;text-align:center;box-shadow:0 25px 50px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.2)}
-.hero-ico{width:64px;height:64px;margin:0 auto 12px;border-radius:20px;background:linear-gradient(135deg,rgba(0,168,255,.25),rgba(245,176,65,.2));border:1px solid rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:900;box-shadow:0 10px 25px rgba(0,168,255,.25)}
-.m-card{width:100%;padding:14px 16px;margin-top:12px;border-radius:18px;border:1px solid rgba(255,255,255,.12);background:linear-gradient(145deg,rgba(255,255,255,.08),rgba(255,255,255,.02));color:#fff;cursor:pointer;display:flex;justify-content:space-between;align-items:center;text-align:left;transition:transform .15s,border-color .2s}
+.pill{background:rgba(255,255,255,.08);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.16);color:#fff;padding:8px 13px;border-radius:14px;font-weight:700;font-size:12px;text-decoration:none;cursor:pointer}
+.mode-box{width:100%;max-width:350px;background:rgba(15,27,61,.72);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.15);border-radius:26px;padding:20px 18px;text-align:center;box-shadow:0 25px 50px rgba(0,0,0,.6)}
+.hero-ico{width:58px;height:58px;margin:0 auto 10px;border-radius:18px;background:linear-gradient(135deg,rgba(0,168,255,.25),rgba(245,176,65,.2));border:1px solid rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:900}
+.m-card{width:100%;padding:12px 14px;margin-top:9px;border-radius:16px;border:1px solid rgba(255,255,255,.12);background:linear-gradient(145deg,rgba(255,255,255,.08),rgba(255,255,255,.02));color:#fff;cursor:pointer;display:flex;justify-content:space-between;align-items:center;text-align:left}
 .m-card:active{transform:scale(.97)}
+.m-card.rnd{border-color:rgba(0,210,255,.55);background:linear-gradient(145deg,rgba(0,168,255,.22),rgba(255,255,255,.03))}
+.m-card.frd{border-color:rgba(46,204,113,.55);background:linear-gradient(145deg,rgba(46,204,113,.22),rgba(255,255,255,.03))}
 .m-card.hard{border-color:rgba(245,176,65,.45);background:linear-gradient(145deg,rgba(245,176,65,.16),rgba(255,255,255,.02))}
-.m-card.pvp{border-color:rgba(46,204,113,.45);background:linear-gradient(145deg,rgba(46,204,113,.16),rgba(255,255,255,.02))}
-.m-left{display:flex;align-items:center;gap:12px}
-.m-ico{width:40px;height:40px;border-radius:12px;background:rgba(0,0,0,.3);display:flex;align-items:center;justify-content:center;font-size:20px}
-.badge{padding:5px 10px;border-radius:10px;font-size:11px;font-weight:800;background:rgba(0,168,255,.2);color:#5ce1e6}
-.hard .badge{background:rgba(245,176,65,.22);color:#ffd166}
-.pvp .badge{background:rgba(46,204,113,.22);color:#6ee7b7}
-.game-area{display:none;flex-direction:column;align-items:center;width:100%;gap:16px;z-index:2}
-.status{font-size:16px;font-weight:800;color:#fff;background:rgba(255,255,255,.07);padding:8px 18px;border-radius:20px;border:1px solid rgba(255,255,255,.12)}
-.board{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:10px;width:306px;height:306px;background:rgba(15,27,61,.7);backdrop-filter:blur(16px);padding:12px;border-radius:24px;border:1.5px solid rgba(255,255,255,.16);box-shadow:0 20px 45px rgba(0,0,0,.5)}
-.cell{width:100%;height:100%;background:rgba(6,12,28,.85);border:1px solid rgba(255,255,255,.1);border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:44px;font-weight:900;cursor:pointer;transition:transform .15s}
-.cell:active{transform:scale(.93)}
-.cell.x{color:#38bdf8;text-shadow:0 0 20px rgba(56,189,248,.8)}
-.cell.o{color:#fbbf24;text-shadow:0 0 20px rgba(251,191,36,.8)}
-.cell.win{background:linear-gradient(135deg,#059669,#10b981);border-color:#6ee7b7;transform:scale(1.04)}
-.btn{width:306px;padding:13px;border-radius:16px;border:none;background:linear-gradient(135deg,#0284c7,#38bdf8);color:#fff;font-size:13px;font-weight:800;cursor:pointer;box-shadow:0 8px 20px rgba(2,132,199,.35)}
+.m-left{display:flex;align-items:center;gap:11px}
+.m-ico{width:38px;height:38px;border-radius:11px;background:rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;font-size:19px}
+.badge{padding:4px 9px;border-radius:9px;font-size:10px;font-weight:800;background:rgba(0,168,255,.22);color:#5ce1e6}
+.frd .badge{background:rgba(46,204,113,.25);color:#6ee7b7}.hard .badge{background:rgba(245,176,65,.22);color:#ffd166}
+.game-area{display:none;flex-direction:column;align-items:center;width:100%;gap:10px;z-index:2}
+.vs-bar{width:100%;max-width:320px;display:flex;justify-content:space-between;align-items:center;background:rgba(15,27,61,.8);padding:8px 14px;border-radius:16px;border:1px solid rgba(255,255,255,.12);font-size:12px;font-weight:800}
+.status{font-size:14px;font-weight:800;color:#fff;background:rgba(0,168,255,.18);padding:7px 16px;border-radius:18px;border:1px solid rgba(0,168,255,.35)}
+.board{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:9px;width:288px;height:288px;background:rgba(15,27,61,.75);padding:11px;border-radius:22px;border:1.5px solid rgba(255,255,255,.16)}
+.cell{width:100%;height:100%;background:rgba(6,12,28,.88);border:1px solid rgba(255,255,255,.12);border-radius:15px;display:flex;align-items:center;justify-content:center;font-size:42px;font-weight:900;cursor:pointer}
+.cell.x{color:#38bdf8;text-shadow:0 0 18px rgba(56,189,248,.8)}
+.cell.o{color:#fbbf24;text-shadow:0 0 18px rgba(251,191,36,.8)}
+.cell.win{background:linear-gradient(135deg,#059669,#10b981);border-color:#6ee7b7}
+.chat-box{width:100%;max-width:320px;background:rgba(10,19,43,.88);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:8px}
+.chat-log{height:48px;overflow-y:auto;font-size:11px;color:#cbd5e1;padding:2px 4px;margin-bottom:6px}
+.stk-row{display:flex;justify-content:space-between;margin-bottom:6px}
+.stk{background:rgba(255,255,255,.07);border:none;border-radius:8px;padding:4px 7px;font-size:16px;cursor:pointer}
+.sms-row{display:flex;gap:6px}
+.sms-inp{flex:1;background:#050b1a;border:1px solid rgba(0,168,255,.35);border-radius:10px;padding:7px 10px;color:#fff;font-size:12px}
+.sms-btn{background:#0284c7;border:none;color:#fff;padding:0 12px;border-radius:10px;font-weight:800;font-size:12px;cursor:pointer}
+.btn{width:320px;padding:11px;border-radius:14px;border:none;background:linear-gradient(135deg,#0284c7,#38bdf8);color:#fff;font-size:12px;font-weight:800;cursor:pointer}
 #fx{position:fixed;inset:0;pointer-events:none;z-index:10}
 </style>
 </head>
@@ -36,70 +46,163 @@ body{background:radial-gradient(circle at 50% 0%,#1b357a 0%,#08112b 50%,#030714 
 <canvas id="fx"></canvas>
 <div class="top">
   <a href="../index.html" class="pill">← Orqaga</a>
-  <div style="font-weight:800;font-size:15px;letter-spacing:.5px">XO ARENA</div>
+  <div style="font-weight:800;font-size:15px">XO ONLINE ARENA</div>
   <button class="pill" id="sndBtn" onclick="toggleSnd()">🔊</button>
 </div>
 
 <div class="mode-box" id="modeBox">
   <div class="hero-ico"><span style="color:#38bdf8">X</span><span style="color:#fbbf24">O</span></div>
-  <h2 style="font-size:20px;font-weight:800;margin-bottom:4px">O'yin rejimini tanlang</h2>
-  <p style="font-size:12px;color:#94a3b8;margin-bottom:14px">Raqibni tanlang va tangalar yuting</p>
+  <h2 style="font-size:19px;font-weight:800;margin-bottom:3px">O'yin rejimini tanlang</h2>
+  <p style="font-size:11px;color:#94a3b8;margin-bottom:10px">Jonli raqiblar, do'stlar yoki aqlli botlar</p>
 
-  <button class="m-card" onclick="startGame('easy')">
-    <div class="m-left"><div class="m-ico">🤖</div><div><div style="font-size:14px;font-weight:800">Bot — Oson</div><div style="font-size:11px;color:#94a3b8">Yangi boshlovchilar uchun</div></div></div>
+  <button class="m-card rnd" onclick="findRandom()">
+    <div class="m-left"><div class="m-ico">🌐</div><div><div style="font-size:13px;font-weight:800">Tasodifiy Raqib (Online)</div><div style="font-size:10px;color:#94a3b8">Jonli o'yinchi bilan avtomatik bahs</div></div></div>
+    <span class="badge">+300 🪙</span>
+  </button>
+
+  <button class="m-card frd" onclick="inviteFriend()">
+    <div class="m-left"><div class="m-ico">👥</div><div><div style="font-size:13px;font-weight:800">Do'stni Chaqirish (TG Chat)</div><div style="font-size:10px;color:#94a3b8">Chatdan tanlab 1 vs 1 o'ynash</div></div></div>
+    <span class="badge">1 vs 1</span>
+  </button>
+
+  <button class="m-card" onclick="startBot('easy')">
+    <div class="m-left"><div class="m-ico">🤖</div><div><div style="font-size:13px;font-weight:800">Bot — Oson</div><div style="font-size:10px;color:#94a3b8">Mashq qilish uchun</div></div></div>
     <span class="badge">+100 🪙</span>
   </button>
 
-  <button class="m-card hard" onclick="startGame('hard')">
-    <div class="m-left"><div class="m-ico">🧠</div><div><div style="font-size:14px;font-weight:800">Bot — Qiyin (Pro)</div><div style="font-size:11px;color:#94a3b8">Kuchli sun'iy intellekt</div></div></div>
+  <button class="m-card hard" onclick="startBot('hard')">
+    <div class="m-left"><div class="m-ico">🧠</div><div><div style="font-size:13px;font-weight:800">Bot — Qiyin (Pro)</div><div style="font-size:10px;color:#94a3b8">Kuchli sun'iy intellekt</div></div></div>
     <span class="badge">+500 🪙</span>
-  </button>
-
-  <button class="m-card pvp" onclick="startGame('pvp')">
-    <div class="m-left"><div class="m-ico">👥</div><div><div style="font-size:14px;font-weight:800">2 O'yinchi</div><div style="font-size:11px;color:#94a3b8">Do'st bilan 1 vs 1 bahs</div></div></div>
-    <span class="badge">1 vs 1</span>
   </button>
 </div>
 
 <div class="game-area" id="gameArea">
+  <div class="vs-bar">
+    <span style="color:#38bdf8" id="p1Name">Siz (X)</span>
+    <span style="color:#64748b">VS</span>
+    <span style="color:#fbbf24" id="p2Name">Raqib (O)</span>
+  </div>
   <div class="status" id="status">Sizning navbatingiz (X)</div>
   <div class="board" id="board"></div>
-  <button class="btn" onclick="resetBoard()">🔄 Qayta o'ynash</button>
+
+  <div class="chat-box">
+    <div class="chat-log" id="chatLog"><div style="color:#64748b">💬 Raqibga stiker yoki SMS yozing...</div></div>
+    <div class="stk-row">
+      <button class="stk" onclick="sendChat('😂')">😂</button>
+      <button class="stk" onclick="sendChat('🔥')">🔥</button>
+      <button class="stk" onclick="sendChat('😎')">😎</button>
+      <button class="stk" onclick="sendChat('👏')">👏</button>
+      <button class="stk" onclick="sendChat('😭')">😭</button>
+      <button class="stk" onclick="sendChat('🤬')">🤬</button>
+    </div>
+    <div class="sms-row">
+      <input class="sms-inp" id="smsInp" placeholder="Xabar yozing...">
+      <button class="sms-btn" onclick="sendSms()">➤</button>
+    </div>
+  </div>
+
+  <button class="btn" onclick="resetMatch()">🔄 Qayta o'ynash</button>
   <button class="btn" style="background:rgba(255,255,255,.08);box-shadow:none" onclick="changeMode()">⚙️ Rejimni o'zgartirish</button>
 </div>
 
-<div style="font-size:11px;color:#64748b;letter-spacing:1px">SILVER GAMING • OFFICIAL</div>
+<div style="font-size:10px;color:#64748b;letter-spacing:1px">SILVER GAMING • ONLINE</div>
 <script>
-let board=Array(9).fill(''),turn='X',mode='easy',active=false,snd=true,winLine=[];
+const DB="https://silver-gaming-850c4-default-rtdb"+".firebaseio.com";
+let board=Array(9).fill(''),turn='X',mode='easy',active=false,snd=true,winLine=[],room=null,mySym='X',poll=null,lastChat=0,myName="O'yinchi";
 const wins=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
 const actx=new(window.AudioContext||window.webkitAudioContext)();
+
+window.onload=()=>{
+  const tg=window.Telegram&&window.Telegram.WebApp;
+  if(tg){tg.expand();if(tg.initDataUnsafe?.user)myName=tg.initDataUnsafe.user.first_name;}
+  const p=new URLSearchParams(location.search);
+  const inv=p.get('room')||(tg?.initDataUnsafe?.start_param?.startsWith('xo_')?tg.initDataUnsafe.start_param.slice(3):null);
+  if(inv)joinRoom(inv,'O');
+};
 
 function beep(f,t='sine',d=.12){
   if(!snd)return;
   if(actx.state==='suspended')actx.resume();
   const o=actx.createOscillator(),g=actx.createGain();
-  o.type=t;o.frequency.value=f;g.gain.setValueAtTime(.15,actx.currentTime);
+  o.type=t;o.frequency.value=f;g.gain.setValueAtTime(.14,actx.currentTime);
   g.gain.exponentialRampToValueAtTime(.001,actx.currentTime+d);
   o.connect(g);g.connect(actx.destination);o.start();o.stop(actx.currentTime+d);
 }
 function winSnd(){[523,659,784,1046].forEach((f,i)=>setTimeout(()=>beep(f,'triangle',.22),i*90));}
 function toggleSnd(){snd=!snd;document.getElementById('sndBtn').innerText=snd?'🔊':'🔇';}
 
-function startGame(m){
-  mode=m;beep(440);
+function showArena(p2){
   document.getElementById('modeBox').style.display='none';
   document.getElementById('gameArea').style.display='flex';
-  resetBoard();
+  document.getElementById('p1Name').innerText=myName+` (${mySym})`;
+  document.getElementById('p2Name').innerText=p2+` (${mySym==='X'?'O':'X'})`;
 }
-function changeMode(){
-  document.getElementById('gameArea').style.display='none';
-  document.getElementById('modeBox').style.display='block';
+
+function startBot(m){
+  mode=m;mySym='X';room=null;clearInterval(poll);
+  showArena(m==='hard'?'Pro Bot':'Bot');resetMatch();
 }
-function resetBoard(){
-  board=Array(9).fill('');turn='X';active=true;winLine=[];
-  document.getElementById('status').innerText=mode==='pvp'?"1-o'yinchi navbati (X)":"Sizning navbatingiz (X)";
-  draw();
+
+async function findRandom(){
+  mode='online';beep(440);
+  const r=await fetch(DB+'/xo_queue.json').then(x=>x.json()).catch(()=>null);
+  if(r&&r.room&&Date.now()-r.t<25000){
+    await fetch(DB+'/xo_queue.json',{method:'DELETE'});
+    joinRoom(r.room,'O');
+  }else{
+    const id='r'+Math.floor(10000+Math.random()*89999);
+    await fetch(DB+'/xo_queue.json',{method:'PUT',body:JSON.stringify({room:id,t:Date.now()})});
+    createRoom(id,"Raqib kutilmoqda...");
+  }
 }
+
+function inviteFriend(){
+  const id='f'+Math.floor(10000+Math.random()*89999);
+  createRoom(id,"Do'st kutilmoqda...");
+  const tg=window.Telegram&&window.Telegram.WebApp;
+  if(tg&&tg.switchInlineQuery)tg.switchInlineQuery('xo_'+id,['users']);
+  else alert("Do'stga ulashish havolasi: https://t.me"+"/Silver_GamingBot?startapp=xo_"+id);
+}
+
+async function createRoom(id,waitTxt){
+  mode='online';room=id;mySym='X';board=Array(9).fill('');turn='X';active=false;
+  await fetch(`${DB}/xo_rooms/${id}.json`,{method:'PUT',body:JSON.stringify({b:board,t:'X',p1:myName,p2:'',c:null})});
+  showArena(waitTxt);document.getElementById('status').innerText="⏳ "+waitTxt;draw();startPoll();
+}
+
+async function joinRoom(id,sym){
+  mode='online';room=id;mySym=sym;
+  const d=await fetch(`${DB}/xo_rooms/${id}.json`).then(x=>x.json());
+  if(!d)return;
+  await fetch(`${DB}/xo_rooms/${id}/p2.json`,{method:'PUT',body:JSON.stringify(myName)});
+  showArena(d.p1||'Raqib');startPoll();
+}
+
+function startPoll(){
+  clearInterval(poll);
+  poll=setInterval(async()=>{
+    if(!room)return;
+    const d=await fetch(`${DB}/xo_rooms/${room}.json`).then(x=>x.json()).catch(()=>null);
+    if(!d)return;
+    if(d.p2&&mySym==='X')document.getElementById('p2Name').innerText=d.p2+' (O)';
+    if(d.c&&d.c.id!==lastChat){lastChat=d.c.id;addLog(d.c.u,d.c.m);beep(620);}
+    if(JSON.stringify(d.b)!==JSON.stringify(board)||d.t!==turn){
+      board=d.b||Array(9).fill('');turn=d.t;active=(d.p2!==''&&turn===mySym);
+      draw();
+      if(!checkEnd())document.getElementById('status').innerText=!d.p2?"⏳ Raqib kutilmoqda...":turn===mySym?"Sizning navbatingiz ("+mySym+")":"Raqib o'ylamoqda...";
+    }
+  },1000);
+}
+
+function changeMode(){clearInterval(poll);room=null;document.getElementById('gameArea').style.display='none';document.getElementById('modeBox').style.display='block';}
+
+async function resetMatch(){
+  board=Array(9).fill('');turn='X';winLine=[];
+  if(mode==='online'&&room){
+    await fetch(`${DB}/xo_rooms/${room}.json`,{method:'PATCH',body:JSON.stringify({b:board,t:'X'})});
+  }else{active=true;document.getElementById('status').innerText="Sizning navbatingiz (X)";draw();}
+}
+
 function draw(){
   const b=document.getElementById('board');b.innerHTML='';
   board.forEach((v,i)=>{
@@ -108,64 +211,58 @@ function draw(){
     c.innerText=v;c.onclick=()=>tap(i);b.appendChild(c);
   });
 }
-function tap(i){
+
+async function tap(i){
   if(!active||board[i])return;
-  board[i]=turn;beep(turn==='X'?520:380);draw();
-  if(checkEnd())return;
-  if(mode==='pvp'){
-    turn=turn==='X'?'O':'X';
-    document.getElementById('status').innerText=turn==='X'?"1-o'yinchi navbati (X)":"2-o'yinchi navbati (O)";
+  board[i]=mySym;beep(520);draw();
+  if(mode==='online'&&room){
+    active=false;const nt=mySym==='X'?'O':'X';
+    await fetch(`${DB}/xo_rooms/${room}.json`,{method:'PATCH',body:JSON.stringify({b:board,t:nt})});
+    checkEnd();
   }else{
+    if(checkEnd())return;
     active=false;document.getElementById('status').innerText="Bot o'ylamoqda...";
     setTimeout(botMove,350);
   }
 }
+
 function botMove(){
   let idx=mode==='hard'?bestMove():randMove();
   if(idx!==null){board[idx]='O';beep(340);}
   active=true;draw();
   if(!checkEnd())document.getElementById('status').innerText="Sizning navbatingiz (X)";
 }
-function randMove(){
-  const e=board.map((v,i)=>v===''?i:null).filter(v=>v!==null);
-  return e.length?e[Math.floor(Math.random()*e.length)]:null;
-}
+function randMove(){const e=board.map((v,i)=>v===''?i:null).filter(v=>v!==null);return e.length?e[Math.floor(Math.random()*e.length)]:null;}
 function bestMove(){
-  for(let p of ['O','X']){
-    for(let [a,b,c] of wins){
-      const l=[board[a],board[b],board[c]];
-      if(l.filter(x=>x===p).length===2&&l.includes(''))return [a,b,c][l.indexOf('')];
-    }
-  }
-  if(board[4]==='')return 4;
-  return randMove();
+  for(let p of ['O','X'])for(let [a,b,c] of wins){const l=[board[a],board[b],board[c]];if(l.filter(x=>x===p).length===2&&l.includes(''))return [a,b,c][l.indexOf('')];}
+  return board[4]===''?4:randMove();
 }
+
 function checkEnd(){
   for(let [a,b,c] of wins){
     if(board[a]&&board[a]===board[b]&&board[a]===board[c]){
       active=false;winLine=[a,b,c];draw();
-      const w=board[a];
-      if(mode==='pvp'){document.getElementById('status').innerText=`🏆 ${w==='X'?"1-o'yinchi":"2-o'yinchi"} G'OLIB!`;winSnd();boom();}
-      else if(w==='X'){document.getElementById('status').innerText=`🎉 G'ALABA! +${mode==='hard'?500:100} 🪙`;winSnd();boom();}
-      else{document.getElementById('status').innerText="🤖 Bot yutdi! Qayta urinib ko'ring";beep(180,'sawtooth',.35);}
+      if(board[a]===mySym){document.getElementById('status').innerText=`🎉 G'ALABA! +${mode==='online'?300:mode==='hard'?500:100} 🪙`;winSnd();boom();}
+      else{document.getElementById('status').innerText="😔 Yutqazdingiz! Qayta o'ynang";beep(180,'sawtooth',.35);}
       return true;
     }
   }
-  if(!board.includes('')){active=false;document.getElementById('status').innerText='🤝 DURANG!';beep(300,'sine',.2);return true;}
+  if(!board.includes('')){active=false;document.getElementById('status').innerText='🤝 DURANG!';return true;}
   return false;
 }
+
+function sendSms(){const i=document.getElementById('smsInp');if(i.value.trim()){sendChat(i.value.trim());i.value='';}}
+async function sendChat(m){
+  addLog(myName,m);beep(680);
+  if(mode==='online'&&room)await fetch(`${DB}/xo_rooms/${room}/c.json`,{method:'PUT',body:JSON.stringify({id:Date.now(),u:myName,m})});
+}
+function addLog(u,m){const l=document.getElementById('chatLog');l.innerHTML+=`<div><b style="color:#38bdf8">${u}:</b> ${m}</div>`;l.scrollTop=l.scrollHeight;}
+
 function boom(){
-  const cv=document.getElementById('fx'),ctx=cv.getContext('2d');
-  cv.width=innerWidth;cv.height=innerHeight;
+  const cv=document.getElementById('fx'),ctx=cv.getContext('2d');cv.width=innerWidth;cv.height=innerHeight;
   const cols=['#38bdf8','#fbbf24','#10b981','#f43f5e','#a855f7'];
-  let pts=Array.from({length:75},()=>({x:cv.width/2,y:cv.height/2,vx:(Math.random()-.5)*14,vy:(Math.random()-.7)*14,c:cols[Math.floor(Math.random()*5)],s:Math.random()*6+4}));
-  let t=0;
-  function anim(){
-    ctx.clearRect(0,0,cv.width,cv.height);
-    pts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.35;ctx.fillStyle=p.c;ctx.fillRect(p.x,p.y,p.s,p.s);});
-    if(++t<65)requestAnimationFrame(anim);else ctx.clearRect(0,0,cv.width,cv.height);
-  }
-  anim();
+  let pts=Array.from({length:70},()=>({x:cv.width/2,y:cv.height/2,vx:(Math.random()-.5)*14,vy:(Math.random()-.7)*14,c:cols[Math.floor(Math.random()*5)],s:Math.random()*6+4}));
+  let t=0;(function anim(){ctx.clearRect(0,0,cv.width,cv.height);pts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.35;ctx.fillStyle=p.c;ctx.fillRect(p.x,p.y,p.s,p.s);});if(++t<60)requestAnimationFrame(anim);else ctx.clearRect(0,0,cv.width,cv.height);})();
 }
 </script>
 </body>
