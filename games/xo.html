@@ -3,82 +3,114 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>XO - Silver Gaming</title>
+<title>XO Arena - Silver Gaming</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,sans-serif;-webkit-tap-highlight-color:transparent}
-body{background:radial-gradient(circle at top,#0e1d42 0%,#050a18 75%);color:#fff;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:16px}
-.top{width:100%;display:flex;justify-content:space-between;align-items:center}
-.back{background:#101c38;border:1px solid #00a8ff;color:#fff;padding:8px 14px;border-radius:12px;font-weight:800;font-size:12px;text-decoration:none}
-.mode-box{width:100%;max-width:340px;background:rgba(12,22,49,.9);border:1px solid rgba(0,168,255,.4);border-radius:20px;padding:18px;text-align:center}
-.m-btn{width:100%;padding:13px;margin-top:10px;border-radius:14px;border:1px solid rgba(0,168,255,.35);background:#101c38;color:#fff;font-size:13px;font-weight:800;cursor:pointer;display:flex;justify-content:space-between;align-items:center}
-.m-btn.hard{border-color:#f5b041;background:linear-gradient(135deg,#2b1f07,#101c38)}
-.m-btn.pvp{border-color:#2ecc71;background:linear-gradient(135deg,#0a3622,#101c38)}
-.game-area{display:none;flex-direction:column;align-items:center;width:100%;gap:14px}
-.status{font-size:15px;font-weight:800;color:#00a8ff;text-align:center}
-.board{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%;max-width:310px;aspect-ratio:1/1;background:rgba(12,22,49,.8);padding:12px;border-radius:20px;border:2px solid rgba(0,168,255,.4)}
-.cell{background:#091124;border:1px solid rgba(0,168,255,.3);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:44px;font-weight:900;cursor:pointer}
-.cell.x{color:#00a8ff}.cell.o{color:#f5b041}
-.btn{width:100%;max-width:310px;padding:12px;border-radius:14px;border:none;background:linear-gradient(90deg,#0077cc,#00a8ff);color:#fff;font-size:13px;font-weight:800;cursor:pointer}
+*{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
+body{background:radial-gradient(circle at 50% 0%,#1b357a 0%,#08112b 50%,#030714 100%);color:#fff;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:18px;overflow:hidden}
+.top{width:100%;display:flex;justify-content:space-between;align-items:center;z-index:2}
+.pill{background:rgba(255,255,255,.07);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.15);color:#fff;padding:8px 14px;border-radius:14px;font-weight:700;font-size:12px;text-decoration:none;cursor:pointer}
+.mode-box{width:100%;max-width:350px;background:rgba(15,27,61,.65);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.14);border-radius:28px;padding:24px 20px;text-align:center;box-shadow:0 25px 50px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.2)}
+.hero-ico{width:64px;height:64px;margin:0 auto 12px;border-radius:20px;background:linear-gradient(135deg,rgba(0,168,255,.25),rgba(245,176,65,.2));border:1px solid rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:900;box-shadow:0 10px 25px rgba(0,168,255,.25)}
+.m-card{width:100%;padding:14px 16px;margin-top:12px;border-radius:18px;border:1px solid rgba(255,255,255,.12);background:linear-gradient(145deg,rgba(255,255,255,.08),rgba(255,255,255,.02));color:#fff;cursor:pointer;display:flex;justify-content:space-between;align-items:center;text-align:left;transition:transform .15s,border-color .2s}
+.m-card:active{transform:scale(.97)}
+.m-card.hard{border-color:rgba(245,176,65,.45);background:linear-gradient(145deg,rgba(245,176,65,.16),rgba(255,255,255,.02))}
+.m-card.pvp{border-color:rgba(46,204,113,.45);background:linear-gradient(145deg,rgba(46,204,113,.16),rgba(255,255,255,.02))}
+.m-left{display:flex;align-items:center;gap:12px}
+.m-ico{width:40px;height:40px;border-radius:12px;background:rgba(0,0,0,.3);display:flex;align-items:center;justify-content:center;font-size:20px}
+.badge{padding:5px 10px;border-radius:10px;font-size:11px;font-weight:800;background:rgba(0,168,255,.2);color:#5ce1e6}
+.hard .badge{background:rgba(245,176,65,.22);color:#ffd166}
+.pvp .badge{background:rgba(46,204,113,.22);color:#6ee7b7}
+.game-area{display:none;flex-direction:column;align-items:center;width:100%;gap:16px;z-index:2}
+.status{font-size:16px;font-weight:800;color:#fff;background:rgba(255,255,255,.07);padding:8px 18px;border-radius:20px;border:1px solid rgba(255,255,255,.12)}
+.board{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:10px;width:306px;height:306px;background:rgba(15,27,61,.7);backdrop-filter:blur(16px);padding:12px;border-radius:24px;border:1.5px solid rgba(255,255,255,.16);box-shadow:0 20px 45px rgba(0,0,0,.5)}
+.cell{width:100%;height:100%;background:rgba(6,12,28,.85);border:1px solid rgba(255,255,255,.1);border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:44px;font-weight:900;cursor:pointer;transition:transform .15s}
+.cell:active{transform:scale(.93)}
+.cell.x{color:#38bdf8;text-shadow:0 0 20px rgba(56,189,248,.8)}
+.cell.o{color:#fbbf24;text-shadow:0 0 20px rgba(251,191,36,.8)}
+.cell.win{background:linear-gradient(135deg,#059669,#10b981);border-color:#6ee7b7;transform:scale(1.04)}
+.btn{width:306px;padding:13px;border-radius:16px;border:none;background:linear-gradient(135deg,#0284c7,#38bdf8);color:#fff;font-size:13px;font-weight:800;cursor:pointer;box-shadow:0 8px 20px rgba(2,132,199,.35)}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:10}
 </style>
 </head>
 <body>
+<canvas id="fx"></canvas>
 <div class="top">
-  <a href="../index.html" class="back">← ORQAGA</a>
-  <div style="font-weight:900;font-size:15px">❌⭕ XO ARENA</div>
-  <div style="width:65px"></div>
+  <a href="../index.html" class="pill">← Orqaga</a>
+  <div style="font-weight:800;font-size:15px;letter-spacing:.5px">XO ARENA</div>
+  <button class="pill" id="sndBtn" onclick="toggleSnd()">🔊</button>
 </div>
 
 <div class="mode-box" id="modeBox">
-  <h3 style="color:#00a8ff;margin-bottom:4px">O'YIN REJIMINI TANLANG</h3>
-  <p style="font-size:11px;color:#8da6c7;margin-bottom:10px">Raqibni tanlang va tangalar yuting!</p>
-  <button class="m-btn" onclick="startGame('easy')"><span>🤖 Bot — Oson</span><span style="color:#00a8ff">+100 🪙</span></button>
-  <button class="m-btn hard" onclick="startGame('hard')"><span>🧠 Bot — Qiyin (Pro)</span><span style="color:#f5b041">+500 🪙</span></button>
-  <button class="m-btn pvp" onclick="startGame('pvp')"><span>👥 2 O'yinchi (Do'st bilan)</span><span style="color:#2ecc71">1 vs 1</span></button>
+  <div class="hero-ico"><span style="color:#38bdf8">X</span><span style="color:#fbbf24">O</span></div>
+  <h2 style="font-size:20px;font-weight:800;margin-bottom:4px">O'yin rejimini tanlang</h2>
+  <p style="font-size:12px;color:#94a3b8;margin-bottom:14px">Raqibni tanlang va tangalar yuting</p>
+
+  <button class="m-card" onclick="startGame('easy')">
+    <div class="m-left"><div class="m-ico">🤖</div><div><div style="font-size:14px;font-weight:800">Bot — Oson</div><div style="font-size:11px;color:#94a3b8">Yangi boshlovchilar uchun</div></div></div>
+    <span class="badge">+100 🪙</span>
+  </button>
+
+  <button class="m-card hard" onclick="startGame('hard')">
+    <div class="m-left"><div class="m-ico">🧠</div><div><div style="font-size:14px;font-weight:800">Bot — Qiyin (Pro)</div><div style="font-size:11px;color:#94a3b8">Kuchli sun'iy intellekt</div></div></div>
+    <span class="badge">+500 🪙</span>
+  </button>
+
+  <button class="m-card pvp" onclick="startGame('pvp')">
+    <div class="m-left"><div class="m-ico">👥</div><div><div style="font-size:14px;font-weight:800">2 O'yinchi</div><div style="font-size:11px;color:#94a3b8">Do'st bilan 1 vs 1 bahs</div></div></div>
+    <span class="badge">1 vs 1</span>
+  </button>
 </div>
 
 <div class="game-area" id="gameArea">
   <div class="status" id="status">Sizning navbatingiz (X)</div>
   <div class="board" id="board"></div>
-  <button class="btn" onclick="resetBoard()">🔄 QAYTA O'YNASH</button>
-  <button class="btn" style="background:#101c38;border:1px solid #00a8ff" onclick="changeMode()">⚙️ REJIMNI O'ZGARTIRISH</button>
+  <button class="btn" onclick="resetBoard()">🔄 Qayta o'ynash</button>
+  <button class="btn" style="background:rgba(255,255,255,.08);box-shadow:none" onclick="changeMode()">⚙️ Rejimni o'zgartirish</button>
 </div>
 
-<div style="font-size:11px;color:#7f9cc0">SILVER GAMING • OFFICIAL</div>
-
+<div style="font-size:11px;color:#64748b;letter-spacing:1px">SILVER GAMING • OFFICIAL</div>
 <script>
-let board=Array(9).fill(''),turn='X',mode='easy',active=false;
+let board=Array(9).fill(''),turn='X',mode='easy',active=false,snd=true,winLine=[];
 const wins=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+const actx=new(window.AudioContext||window.webkitAudioContext)();
+
+function beep(f,t='sine',d=.12){
+  if(!snd)return;
+  if(actx.state==='suspended')actx.resume();
+  const o=actx.createOscillator(),g=actx.createGain();
+  o.type=t;o.frequency.value=f;g.gain.setValueAtTime(.15,actx.currentTime);
+  g.gain.exponentialRampToValueAtTime(.001,actx.currentTime+d);
+  o.connect(g);g.connect(actx.destination);o.start();o.stop(actx.currentTime+d);
+}
+function winSnd(){[523,659,784,1046].forEach((f,i)=>setTimeout(()=>beep(f,'triangle',.22),i*90));}
+function toggleSnd(){snd=!snd;document.getElementById('sndBtn').innerText=snd?'🔊':'🔇';}
 
 function startGame(m){
-  mode=m;
+  mode=m;beep(440);
   document.getElementById('modeBox').style.display='none';
   document.getElementById('gameArea').style.display='flex';
   resetBoard();
 }
-
 function changeMode(){
   document.getElementById('gameArea').style.display='none';
   document.getElementById('modeBox').style.display='block';
 }
-
 function resetBoard(){
-  board=Array(9).fill('');turn='X';active=true;
+  board=Array(9).fill('');turn='X';active=true;winLine=[];
   document.getElementById('status').innerText=mode==='pvp'?"1-o'yinchi navbati (X)":"Sizning navbatingiz (X)";
   draw();
 }
-
 function draw(){
   const b=document.getElementById('board');b.innerHTML='';
   board.forEach((v,i)=>{
     const c=document.createElement('div');
-    c.className='cell '+(v==='X'?'x':v==='O'?'o':'');
+    c.className='cell '+(v==='X'?'x':v==='O'?'o':'')+(winLine.includes(i)?' win':'');
     c.innerText=v;c.onclick=()=>tap(i);b.appendChild(c);
   });
 }
-
 function tap(i){
   if(!active||board[i])return;
-  board[i]=turn;draw();
+  board[i]=turn;beep(turn==='X'?520:380);draw();
   if(checkEnd())return;
   if(mode==='pvp'){
     turn=turn==='X'?'O':'X';
@@ -88,42 +120,52 @@ function tap(i){
     setTimeout(botMove,350);
   }
 }
-
 function botMove(){
   let idx=mode==='hard'?bestMove():randMove();
-  if(idx!==null)board[idx]='O';
+  if(idx!==null){board[idx]='O';beep(340);}
   active=true;draw();
   if(!checkEnd())document.getElementById('status').innerText="Sizning navbatingiz (X)";
 }
-
 function randMove(){
-  const empty=board.map((v,i)=>v===''?i:null).filter(v=>v!==null);
-  return empty.length?empty[Math.floor(Math.random()*empty.length)]:null;
+  const e=board.map((v,i)=>v===''?i:null).filter(v=>v!==null);
+  return e.length?e[Math.floor(Math.random()*e.length)]:null;
 }
-
 function bestMove(){
   for(let p of ['O','X']){
     for(let [a,b,c] of wins){
-      const line=[board[a],board[b],board[c]];
-      if(line.filter(x=>x===p).length===2&&line.includes(''))return [a,b,c][line.indexOf('')];
+      const l=[board[a],board[b],board[c]];
+      if(l.filter(x=>x===p).length===2&&l.includes(''))return [a,b,c][l.indexOf('')];
     }
   }
   if(board[4]==='')return 4;
   return randMove();
 }
-
 function checkEnd(){
   for(let [a,b,c] of wins){
     if(board[a]&&board[a]===board[b]&&board[a]===board[c]){
-      active=false;
+      active=false;winLine=[a,b,c];draw();
       const w=board[a];
-      if(mode==='pvp')document.getElementById('status').innerText=`🏆 ${w==='X'?"1-o'yinchi":"2-o'yinchi"} G'OLIB BO'LDI!`;
-      else document.getElementById('status').innerText=w==='X'?`🎉 G'ALABA! +${mode==='hard'?500:100} tanga yutdingiz!`:'🤖 Bot yutdi! Qayta urinib ko\'ring';
+      if(mode==='pvp'){document.getElementById('status').innerText=`🏆 ${w==='X'?"1-o'yinchi":"2-o'yinchi"} G'OLIB!`;winSnd();boom();}
+      else if(w==='X'){document.getElementById('status').innerText=`🎉 G'ALABA! +${mode==='hard'?500:100} 🪙`;winSnd();boom();}
+      else{document.getElementById('status').innerText="🤖 Bot yutdi! Qayta urinib ko'ring";beep(180,'sawtooth',.35);}
       return true;
     }
   }
-  if(!board.includes('')){active=false;document.getElementById('status').innerText='🤝 DURANG!';return true;}
+  if(!board.includes('')){active=false;document.getElementById('status').innerText='🤝 DURANG!';beep(300,'sine',.2);return true;}
   return false;
+}
+function boom(){
+  const cv=document.getElementById('fx'),ctx=cv.getContext('2d');
+  cv.width=innerWidth;cv.height=innerHeight;
+  const cols=['#38bdf8','#fbbf24','#10b981','#f43f5e','#a855f7'];
+  let pts=Array.from({length:75},()=>({x:cv.width/2,y:cv.height/2,vx:(Math.random()-.5)*14,vy:(Math.random()-.7)*14,c:cols[Math.floor(Math.random()*5)],s:Math.random()*6+4}));
+  let t=0;
+  function anim(){
+    ctx.clearRect(0,0,cv.width,cv.height);
+    pts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.35;ctx.fillStyle=p.c;ctx.fillRect(p.x,p.y,p.s,p.s);});
+    if(++t<65)requestAnimationFrame(anim);else ctx.clearRect(0,0,cv.width,cv.height);
+  }
+  anim();
 }
 </script>
 </body>
