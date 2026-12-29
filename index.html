@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Silver Gaming</title>
+<script>
+const s1=document.createElement('script');s1.src='https://telegram.org'+'/js/telegram-web-app.js';document.head.appendChild(s1);
+const l1=document.createElement('link');l1.rel='stylesheet';l1.href='https://cloudflare.com'+'/ajax/libs/font-awesome/6.4.0/css/all.min.css';document.head.appendChild(l1);
+</script>
+<style>
+:root{--bg:radial-gradient(circle at top,#0e1d42 0%,#050a18 70%);--card:#0c1631;--blue:#00a8ff;--gold:#f5b041}
+*{margin:0;padding:0;box-sizing:border-box;font-family:sans-serif;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:#fff;min-height:100vh;padding-bottom:85px}
+.hdr{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:rgba(5,10,24,.9);position:sticky;top:0;z-index:99;border-bottom:1px solid rgba(0,168,255,.2)}
+.brd{display:flex;align-items:center;gap:10px}
+.ico{width:36px;height:36px;border-radius:50%;border:2px solid var(--blue);display:flex;align-items:center;justify-content:center;background:#091124}
+.bdg{display:none;font-size:9px;font-weight:900;padding:2px 6px;border-radius:6px;color:#000;margin-left:4px}
+.b-vip{background:var(--gold)}.b-adm{background:#00f2fe}
+.bal{display:flex;align-items:center;gap:6px;background:#101c38;border:1px solid rgba(245,176,65,.4);padding:5px 10px;border-radius:20px;font-weight:700;font-size:13px}
+.pg{display:none}.pg.act{display:block}
+.vip-box{margin:12px 16px;padding:15px;border-radius:16px;background:linear-gradient(135deg,#15254d,#0a1229);border:1px solid rgba(245,176,65,.5)}
+.vip-btn{background:linear-gradient(90deg,#f39c12,#f1c40f);color:#000;border:none;padding:8px 16px;border-radius:20px;font-size:11px;font-weight:800;margin-top:10px;cursor:pointer}
+.flt{display:flex;gap:8px;padding:4px 16px 12px;overflow-x:auto}
+.f-btn{background:#101c38;border:1px solid rgba(0,168,255,.25);color:#a3b8d4;padding:7px 14px;border-radius:10px;font-size:12px;font-weight:600;white-space:nowrap;cursor:pointer}
+.f-btn.act{background:linear-gradient(135deg,#0077cc,#00a8ff);color:#fff}
+.sec-h{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;font-weight:800;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:0 16px}
+.g-card{background:var(--card);border:1px solid rgba(0,168,255,.35);border-radius:14px;overflow:hidden;position:relative;aspect-ratio:1/1.08;cursor:pointer}
+.g-card img{width:100%;height:100%;object-fit:cover}
+.g-ft{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(to top,rgba(3,8,20,.96) 55%,transparent);padding:16px 6px 6px;display:flex;justify-content:space-between;align-items:center;font-size:10px;font-weight:800}
+.pod{display:flex;justify-content:center;align-items:flex-end;gap:8px;padding:16px}
+.p-it{background:#0c1631;border-radius:14px;padding:12px 6px;text-align:center;width:31%;border:1px solid #445}
+.p-1{border:2px solid var(--gold);padding-bottom:20px;transform:translateY(-6px)}
+.r-list{padding:0 16px;display:flex;flex-direction:column;gap:8px}
+.r-row{background:#0c1631;border:1px solid rgba(0,168,255,.2);border-radius:12px;padding:10px 14px;display:flex;justify-content:space-between;font-size:13px}
+.r-row.me{border-color:var(--blue);background:rgba(0,168,255,.15)}
+.s-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;padding:0 16px}
+.s-card{background:var(--card);border-radius:14px;padding:10px;border:1px solid rgba(0,168,255,.3);display:flex;flex-direction:column;gap:6px}
+.s-card.vip{border-color:var(--gold)}
+.s-prev{height:85px;border-radius:10px;position:relative;border:1px solid rgba(255,255,255,.15)}
+.s-tag{position:absolute;top:6px;right:6px;background:var(--gold);color:#000;font-size:9px;font-weight:900;padding:2px 6px;border-radius:6px}
+.s-btn{width:100%;padding:8px;border-radius:10px;border:none;font-size:11px;font-weight:800;cursor:pointer;margin-top:auto;color:#fff;background:rgba(0,168,255,.25)}
+.s-btn.lock{background:linear-gradient(90deg,#d35400,#f39c12)}
+.s-btn.eq{background:#27ae60}
+.prof{margin:14px 16px;padding:18px;border-radius:18px;background:#0c1631;border:1px solid rgba(0,168,255,.35);text-align:center}
+.adm{margin:14px 16px;padding:15px;border-radius:16px;background:#091326;border:1px solid #00f2fe;display:none}
+.a-btn{width:100%;padding:10px;margin-top:8px;border-radius:10px;border:none;background:var(--blue);color:#fff;font-weight:800;cursor:pointer}
+.modal{position:fixed;inset:0;background:rgba(2,6,16,.92);z-index:999;display:none;align-items:center;justify-content:center;padding:16px}
+.modal.open{display:flex}
+.m-box{width:100%;max-width:360px;background:#131f3d;border:2px solid var(--gold);border-radius:20px;padding:20px;text-align:center;position:relative}
+.nav{position:fixed;bottom:0;left:0;right:0;background:rgba(7,14,32,.96);border-top:1px solid rgba(0,168,255,.3);display:flex;justify-content:space-around;align-items:center;padding:8px 0 12px;z-index:100}
+.n-it{display:flex;flex-direction:column;align-items:center;gap:4px;color:#7f9cc0;font-size:10px;font-weight:600;cursor:pointer;width:20%}
+.n-it.act{color:var(--blue)}
+.n-mid{width:48px;height:48px;border-radius:15px;background:linear-gradient(135deg,#0077cc,#00d2ff);border:2px solid #fff;display:flex;align-items:center;justify-content:center;color:#fff;font-size:20px;margin-top:-18px}
+</style>
+</head>
+<body>
+<div class="hdr">
+  <div class="brd">
+    <div class="ico"><i class="fas fa-crown"></i></div>
+    <div>
+      <div style="font-size:14px;font-weight:800">SILVER GAMING<span class="bdg b-vip" id="bVip">VIP</span><span class="bdg b-adm" id="bAdm">ADMIN</span></div>
+      <div style="font-size:9px;color:#7f9cc0">PLAY • COMPETE • WIN</div>
+    </div>
+  </div>
+  <div class="bal"><i class="fas fa-coins" style="color:var(--gold)"></i><span id="uCoins">12,450</span></div>
+</div>
+
+<div id="p-home" class="pg act">
+  <div class="vip-box">
+    <div style="color:var(--gold);font-size:11px;font-weight:800"><i class="fas fa-crown"></i> PREMIUM MEMBERSHIP</div>
+    <div style="font-size:11px;color:#d0dceb;margin-top:6px;line-height:1.5">✓ Tangaga sotilmaydigan VIP fonlar<br>✓ Barcha 15 o'yin uchun obshiy effekt<br>✓ Reytingda oltin toj belgisi</div>
+    <button class="vip-btn" onclick="openVip()">VIP SOTIB OLISH &gt;</button>
+  </div>
+  <div class="flt">
+    <button class="f-btn act" onclick="flt('all',this)">Barchasi</button>
+    <button class="f-btn" onclick="flt('karta',this)">Karta</button>
+    <button class="f-btn" onclick="flt('aqliy',this)">Aqliy</button>
+    <button class="f-btn" onclick="flt('klassik',this)">Klassik</button>
+    <button class="f-btn" onclick="flt('boshqa',this)">Boshqa</button>
+  </div>
+  <div class="sec-h"><span>🏆 O'YINLAR (15)</span><span style="color:var(--blue);font-size:10px">GAME LIBRARY</span></div>
+  <div class="grid" id="gBox"></div>
+</div>
+
+<div id="p-rate" class="pg">
+  <div class="sec-h"><span>🌍 GLOBAL REYTING</span><span style="color:var(--blue);font-size:10px">TOP O'YINCHILAR</span></div>
+  <div class="pod">
+    <div class="p-it"><div style="font-size:11px;color:#ccc">#2</div><b>Aziz_King</b><div style="color:var(--gold);font-size:11px">48,900 🏆</div></div>
+    <div class="p-it p-1"><div style="font-size:11px;color:var(--gold)">#1 👑</div><b>Silver_Boss</b><div style="color:var(--gold);font-size:11px">64,250 🏆</div></div>
+    <div class="p-it"><div style="font-size:11px;color:#cd7f32">#3</div><b>Mafia_Pro</b><div style="color:var(--gold);font-size:11px">41,100 🏆</div></div>
+  </div>
+  <div class="r-list" id="rBox"></div>
+</div>
+
+<div id="p-store" class="pg">
+  <div style="margin:12px 16px;padding:12px;background:rgba(0,168,255,.1);border:1px solid rgba(0,168,255,.3);border-radius:12px;font-size:12px">
+    Tanlangan orqa fon <b>barcha 15 ta o'yinga</b> umumiy o'rnatiladi. <b>VIP skinlarni</b> tangaga sotib olib bo'lmaydi.
+  </div>
+  <div class="sec-h"><span>🎨 SKIN STORE (OBSHIY)</span><span style="color:var(--blue);font-size:10px">ALL GAMES</span></div>
+  <div class="s-grid" id="sBox"></div>
+</div>
+
+<div id="p-prof" class="pg">
+  <div class="prof">
+    <h3 id="pName">O'yinchi</h3>
+    <p style="font-size:12px;color:#8da6c7;margin-top:4px" id="pId">ID: ...</p>
+    <div style="margin-top:10px;font-size:12px;color:var(--gold);font-weight:700" id="pStat">Oddiy hisob</div>
+  </div>
+  <div class="adm" id="admBox">
+    <h4 style="color:#00f2fe;font-size:14px">LOYIHA EGASI (ADMIN PANEL)</h4>
+    <p style="font-size:11px;color:#b8d4f0;margin-top:4px">Siz tizim egasi sifatida kirdingiz. Hamma narsa tekin.</p>
+    <button class="a-btn" onclick="addC()">+1,000,000 Tanga qo'shish</button>
+    <button class="a-btn" style="background:var(--gold);color:#000" onclick="unlAll()">Barcha VIP Skinlarni ochish</button>
+  </div>
+</div>
+
+<div class="modal" id="vMod">
+  <div class="m-box">
+    <button onclick="closeVip()" style="position:absolute;top:12px;right:12px;background:none;border:none;color:#fff;font-size:18px">✕</button>
+    <h3 style="color:var(--gold);font-size:20px">👑 SILVER VIP CLUB</h3>
+    <p style="font-size:12px;color:#c2d4eb;margin:10px 0">Tangaga sotilmaydigan eksklyuziv VIP skinlar va barcha 15 o'yinda oltin status!</p>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0">
+      <div style="padding:10px;border:1px solid var(--gold);border-radius:10px"><div style="font-size:10px">1 OYLIK</div><b>29 000 so'm</b></div>
+      <div style="padding:10px;border:2px solid var(--gold);border-radius:10px;background:rgba(245,176,65,.15)"><div style="font-size:10px">UMRBOD</div><b>79 000 so'm</b></div>
+    </div>
+    <button class="vip-btn" style="width:100%;padding:12px;font-size:13px" onclick="actVip()">VIP OBUNANI FAOLLASHTIRISH</button>
+  </div>
+</div>
+
+<div class="nav">
+  <div class="n-it act" onclick="go('home',this)"><i class="fas fa-home"></i><span>Bosh sahifa</span></div>
+  <div class="n-it" onclick="go('rate',this)"><i class="fas fa-trophy"></i><span>Reyting</span></div>
+  <div class="n-it" onclick="go('home',document.querySelector('.n-it'))"><div class="n-mid"><i class="fas fa-gamepad"></i></div><span>O'ynash</span></div>
+  <div class="n-it" onclick="go('store',this)"><i class="fas fa-store"></i><span>Skin Store</span></div>
+  <div class="n-it" onclick="go('prof',this)"><i class="fas fa-user"></i><span>Profil</span></div>
+</div>
+
+<script>
+const OWNER_ID=7051057363;
+let st={coins:12450,vip:false,owned:['c1'],eq:'c1'},uname="O'yinchi",uid=0,isAdm=false;
+
+function initApp(){
+  const tg=window.Telegram&&window.Telegram.WebApp;
+  if(tg)tg.expand();
+  const u=tg&&tg.initDataUnsafe?tg.initDataUnsafe.user:null;
+  uid=u?u.id:OWNER_ID;
+  uname=u?u.first_name:"Loyiha Egasi";
+  isAdm=(uid===OWNER_ID);
+  if(isAdm){
+    st.coins=9999999;st.vip=true;st.owned=['c1','c2','c3','v1','v2','v3'];
+    document.getElementById('bAdm').style.display='inline-block';
+    document.getElementById('bVip').style.display='inline-block';
+    document.getElementById('admBox').style.display='block';
+    document.getElementById('pStat').innerText='👑 LOYIHA EGASI (UMRBOD VIP + CHEKSIZ TANGA)';
+  }
+  document.getElementById('uCoins').innerText=st.coins.toLocaleString();
+  document.getElementById('pName').innerText=uname;
+  document.getElementById('pId').innerText='Telegram ID: '+uid;
+  drawG();drawR();drawS();
+}
+
+const games=[
+  {n:'101',c:'karta',i:'images/101.png'},{n:'DURAK',c:'karta',i:'images/durak.png'},
+  {n:'SVARA',c:'karta',i:'images/svara.png'},{n:'BURA',c:'karta',i:'images/bura.png'},
+  {n:'POKER',c:'karta',i:'images/poker.png'},{n:'SHAHMAT',c:'aqliy',i:'images/shahmat.png'},
+  {n:'SHASHKA',c:'aqliy',i:'images/shashka.png'},{n:"SO'Z O'YINI",c:'aqliy',i:'images/soz_oyini.png'},
+  {n:'BILYARD',c:'klassik',i:'images/bilyard.png'},{n:'LUDO',c:'klassik',i:'images/ludo.png'},
+  {n:'DOMINO',c:'klassik',i:'images/domino.png'},{n:'XO',c:'klassik',i:'images/xo.png'},
+  {n:'NARDY',c:'klassik',i:'images/nardy.png'},{n:'MORSKOY BOY',c:'boshqa',i:'images/morskoy_boy.png'},
+  {n:'MAFIA',c:'boshqa',i:'images/mafia.png'}
+];
+
+const skins=[
+  {id:'c1',n:'Silver Classic',d:"Standart ko'k neon fon",v:false,p:0,bg:'radial-gradient(circle at top,#0e1d42 0%,#050a18 70%)'},
+  {id:'c2',n:'Zumrad Kazino',d:"Barcha o'yinlar uchun yashil fon",v:false,p:5000,bg:'radial-gradient(circle at top,#0b3b2c 0%,#04140e 75%)'},
+  {id:'c3',n:'Qizil Qirollik',d:"To'q qizil premium muhit",v:false,p:8000,bg:'radial-gradient(circle at top,#4a0e1c 0%,#140308 75%)'},
+  {id:'v1',n:'Royal Gold VIP',d:'Tangaga sotilmaydi! Faqat VIP',v:true,p:0,bg:'radial-gradient(circle at top,#4d3808 0%,#140e02 75%)'},
+  {id:'v2',n:'Cyber Neon VIP',d:'Tangaga sotilmaydi! Faqat VIP',v:true,p:0,bg:'radial-gradient(circle at top,#360c59 0%,#0d0317 75%)'},
+  {id:'v3',n:'Black Diamond VIP',d:'Tangaga sotilmaydi! Faqat VIP',v:true,p:0,bg:'radial-gradient(circle at top,#1f2937 0%,#000000 80%)'}
+];
+
+function msg(t){if(window.Telegram&&window.Telegram.WebApp)window.Telegram.WebApp.showAlert(t);else alert(t);}
+function drawG(f='all'){const b=document.getElementById('gBox');b.innerHTML='';(f==='all'?games:games.filter(x=>x.c===f)).forEach(g=>{b.innerHTML+=`<div class="g-card" onclick="msg('${g.n} yuklanmoqda...')"><img src="${g.i}"><div class="g-ft"><span>${g.n}</span><span>➔</span></div></div>`;});}
+function drawR(){const b=document.getElementById('rBox');const list=[{r:4,n:'Jasur_UZB 👑',p:'38,400 🏆'},{r:5,n:'Sardor_777',p:'35,120 🏆'},{r:14,n:uname+' (Siz)',p:'15,200 🏆',me:1}];b.innerHTML=list.map(x=>`<div class="r-row ${x.me?'me':''}"><span><b>#${x.r}</b> ${x.n}</span><b style="color:var(--gold)">${x.p}</b></div>`).join('');}
+function drawS(){const b=document.getElementById('sBox');b.innerHTML='';skins.forEach(s=>{const own=st.owned.includes(s.id)||(s.v&&st.vip);let btn=st.eq===s.id?`<button class="s-btn eq">✓ O'RNATILGAN</button>`:own?`<button class="s-btn" onclick="eqS('${s.id}')">O'RNATISH</button>`:s.v?`<button class="s-btn lock" onclick="openVip()">🔒 FAQAT VIP</button>`:`<button class="s-btn" onclick="buyS('${s.id}')">${s.p} TANGA</button>`;b.innerHTML+=`<div class="s-card ${s.v?'vip':''}"><div class="s-prev" style="background:${s.bg}">${s.v?'<span class="s-tag">VIP</span>':''}</div><b style="font-size:12px">${s.n}</b><span style="font-size:10px;color:#8da6c7">${s.d}</span>${btn}</div>`;});}
+function buyS(id){const s=skins.find(x=>x.id===id);if(st.coins>=s.p){if(!isAdm)st.coins-=s.p;st.owned.push(id);document.getElementById('uCoins').innerText=st.coins.toLocaleString();eqS(id);}else msg('Tangangiz yetarli emas!');}
+function eqS(id){const s=skins.find(x=>x.id===id);st.eq=id;document.documentElement.style.setProperty('--bg',s.bg);drawS();}
+function addC(){st.coins+=1000000;document.getElementById('uCoins').innerText=st.coins.toLocaleString();msg('+1,000,000 tanga!');}
+function unlAll(){st.vip=true;st.owned=skins.map(x=>x.id);drawS();msg('Barcha VIP skinlar ochildi!');}
+function flt(c,el){document.querySelectorAll('.f-btn').forEach(x=>x.classList.remove('act'));el.classList.add('act');drawG(c);}
+function go(p,el){document.querySelectorAll('.pg').forEach(x=>x.classList.remove('act'));document.getElementById('p-'+p).classList.add('act');if(el){document.querySelectorAll('.n-it').forEach(x=>x.classList.remove('act'));el.classList.add('act');}if(p==='store')drawS();if(p==='rate')drawR();}
+function openVip(){document.getElementById('vMod').classList.add('open');}
+function closeVip(){document.getElementById('vMod').classList.remove('open');}
+function actVip(){st.vip=true;document.getElementById('bVip').style.display='inline-block';closeVip();drawS();msg('VIP faollashdi!');}
+window.onload=initApp;
+</script>
+</body>
+</html>
+
