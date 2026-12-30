@@ -3,97 +3,100 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>XO Online Arena - Silver Gaming</title>
+<title>XO Winter Arena - Silver Gaming</title>
 <script>
 const s1=document.createElement('script');s1.src='https://telegram.org'+'/js/telegram-web-app.js';document.head.appendChild(s1);
 </script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,sans-serif;-webkit-tap-highlight-color:transparent}
-body{background:radial-gradient(circle at 50% 0%,#1b357a 0%,#08112b 50%,#030714 100%);color:#fff;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:14px;overflow-x:hidden}
+body{background:radial-gradient(ellipse at top,#1e3c72 0%,#102042 45%,#050b1a 100%);color:#fff;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:14px;overflow-x:hidden;position:relative}
+body::before{content:'';position:fixed;inset:0;background:radial-gradient(circle at 20% 25%,rgba(125,211,252,.16),transparent 40%),radial-gradient(circle at 80% 70%,rgba(56,189,248,.14),transparent 45%);pointer-events:none;z-index:0}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:1}
 .top{width:100%;display:flex;justify-content:space-between;align-items:center;z-index:2}
-.pill{background:rgba(255,255,255,.08);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.16);color:#fff;padding:8px 13px;border-radius:14px;font-weight:700;font-size:12px;text-decoration:none;cursor:pointer}
-.mode-box{width:100%;max-width:350px;background:rgba(15,27,61,.72);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.15);border-radius:26px;padding:20px 18px;text-align:center;box-shadow:0 25px 50px rgba(0,0,0,.6)}
-.hero-ico{width:58px;height:58px;margin:0 auto 10px;border-radius:18px;background:linear-gradient(135deg,rgba(0,168,255,.25),rgba(245,176,65,.2));border:1px solid rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:900}
-.m-card{width:100%;padding:12px 14px;margin-top:9px;border-radius:16px;border:1px solid rgba(255,255,255,.12);background:linear-gradient(145deg,rgba(255,255,255,.08),rgba(255,255,255,.02));color:#fff;cursor:pointer;display:flex;justify-content:space-between;align-items:center;text-align:left}
+.pill{background:rgba(255,255,255,.1);backdrop-filter:blur(14px);border:1px solid rgba(186,230,253,.3);color:#e0f2fe;padding:8px 13px;border-radius:14px;font-weight:700;font-size:12px;text-decoration:none;cursor:pointer}
+.mode-box{width:100%;max-width:350px;background:rgba(15,30,65,.62);backdrop-filter:blur(22px);border:1.5px solid rgba(186,230,253,.28);border-radius:26px;padding:20px 18px;text-align:center;box-shadow:0 25px 50px rgba(0,0,0,.55),inset 0 1px 1px rgba(255,255,255,.3);z-index:2}
+.hero-ico{width:58px;height:58px;margin:0 auto 10px;border-radius:18px;background:linear-gradient(135deg,rgba(125,211,252,.3),rgba(255,255,255,.1));border:1px solid rgba(186,230,253,.4);display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:900}
+.m-card{width:100%;padding:12px 14px;margin-top:9px;border-radius:16px;border:1px solid rgba(186,230,253,.22);background:linear-gradient(145deg,rgba(255,255,255,.11),rgba(255,255,255,.03));color:#fff;cursor:pointer;display:flex;justify-content:space-between;align-items:center;text-align:left}
 .m-card:active{transform:scale(.97)}
-.m-card.rnd{border-color:rgba(0,210,255,.55);background:linear-gradient(145deg,rgba(0,168,255,.22),rgba(255,255,255,.03))}
-.m-card.frd{border-color:rgba(46,204,113,.55);background:linear-gradient(145deg,rgba(46,204,113,.22),rgba(255,255,255,.03))}
-.m-card.hard{border-color:rgba(245,176,65,.45);background:linear-gradient(145deg,rgba(245,176,65,.16),rgba(255,255,255,.02))}
+.m-card.rnd{border-color:rgba(125,211,252,.65);background:linear-gradient(145deg,rgba(56,189,248,.25),rgba(255,255,255,.04))}
+.m-card.frd{border-color:rgba(110,231,183,.6);background:linear-gradient(145deg,rgba(16,185,129,.22),rgba(255,255,255,.04))}
+.m-card.hard{border-color:rgba(253,224,71,.5);background:linear-gradient(145deg,rgba(245,158,11,.2),rgba(255,255,255,.04))}
 .m-left{display:flex;align-items:center;gap:11px}
-.m-ico{width:38px;height:38px;border-radius:11px;background:rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;font-size:19px}
-.badge{padding:4px 9px;border-radius:9px;font-size:10px;font-weight:800;background:rgba(0,168,255,.22);color:#5ce1e6}
-.frd .badge{background:rgba(46,204,113,.25);color:#6ee7b7}.hard .badge{background:rgba(245,176,65,.22);color:#ffd166}
+.m-ico{width:38px;height:38px;border-radius:11px;background:rgba(4,12,28,.45);display:flex;align-items:center;justify-content:center;font-size:19px}
+.badge{padding:4px 9px;border-radius:9px;font-size:10px;font-weight:800;background:rgba(186,230,253,.22);color:#bae6fd}
+.frd .badge{background:rgba(16,185,129,.25);color:#6ee7b7}.hard .badge{background:rgba(245,158,11,.25);color:#fde047}
 .game-area{display:none;flex-direction:column;align-items:center;width:100%;gap:10px;z-index:2}
-.vs-bar{width:100%;max-width:320px;display:flex;justify-content:space-between;align-items:center;background:rgba(15,27,61,.8);padding:8px 14px;border-radius:16px;border:1px solid rgba(255,255,255,.12);font-size:12px;font-weight:800}
-.status{font-size:14px;font-weight:800;color:#fff;background:rgba(0,168,255,.18);padding:7px 16px;border-radius:18px;border:1px solid rgba(0,168,255,.35)}
-.board{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:9px;width:288px;height:288px;background:rgba(15,27,61,.75);padding:11px;border-radius:22px;border:1.5px solid rgba(255,255,255,.16)}
-.cell{width:100%;height:100%;background:rgba(6,12,28,.88);border:1px solid rgba(255,255,255,.12);border-radius:15px;display:flex;align-items:center;justify-content:center;font-size:42px;font-weight:900;cursor:pointer}
-.cell.x{color:#38bdf8;text-shadow:0 0 18px rgba(56,189,248,.8)}
-.cell.o{color:#fbbf24;text-shadow:0 0 18px rgba(251,191,36,.8)}
-.cell.win{background:linear-gradient(135deg,#059669,#10b981);border-color:#6ee7b7}
-.chat-box{width:100%;max-width:320px;background:rgba(10,19,43,.88);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:8px}
-.chat-log{height:48px;overflow-y:auto;font-size:11px;color:#cbd5e1;padding:2px 4px;margin-bottom:6px}
+.vs-bar{width:100%;max-width:320px;display:flex;justify-content:space-between;align-items:center;background:rgba(15,30,65,.75);backdrop-filter:blur(12px);padding:8px 14px;border-radius:16px;border:1px solid rgba(186,230,253,.25);font-size:12px;font-weight:800}
+.status{font-size:14px;font-weight:800;color:#e0f2fe;background:rgba(56,189,248,.22);padding:7px 16px;border-radius:18px;border:1px solid rgba(186,230,253,.4)}
+.board{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:9px;width:288px;height:288px;background:rgba(15,30,65,.68);backdrop-filter:blur(16px);padding:11px;border-radius:22px;border:1.5px solid rgba(186,230,253,.3)}
+.cell{width:100%;height:100%;background:rgba(6,15,36,.82);border:1px solid rgba(186,230,253,.2);border-radius:15px;display:flex;align-items:center;justify-content:center;font-size:42px;font-weight:900;cursor:pointer}
+.cell.x{color:#7dd3fc;text-shadow:0 0 18px rgba(125,211,252,.9)}
+.cell.o{color:#fde047;text-shadow:0 0 18px rgba(253,224,71,.9)}
+.cell.win{background:linear-gradient(135deg,#059669,#10b981);border-color:#a7f3d0}
+.chat-box{width:100%;max-width:320px;background:rgba(10,22,48,.82);backdrop-filter:blur(12px);border:1px solid rgba(186,230,253,.22);border-radius:16px;padding:8px}
+.chat-log{height:48px;overflow-y:auto;font-size:11px;color:#e0f2fe;padding:2px 4px;margin-bottom:6px}
 .stk-row{display:flex;justify-content:space-between;margin-bottom:6px}
-.stk{background:rgba(255,255,255,.07);border:none;border-radius:8px;padding:4px 7px;font-size:16px;cursor:pointer}
+.stk{background:rgba(255,255,255,.1);border:none;border-radius:8px;padding:4px 7px;font-size:16px;cursor:pointer}
 .sms-row{display:flex;gap:6px}
-.sms-inp{flex:1;background:#050b1a;border:1px solid rgba(0,168,255,.35);border-radius:10px;padding:7px 10px;color:#fff;font-size:12px}
+.sms-inp{flex:1;background:#050d21;border:1px solid rgba(186,230,253,.35);border-radius:10px;padding:7px 10px;color:#fff;font-size:12px}
 .sms-btn{background:#0284c7;border:none;color:#fff;padding:0 12px;border-radius:10px;font-weight:800;font-size:12px;cursor:pointer}
 .btn{width:320px;padding:11px;border-radius:14px;border:none;background:linear-gradient(135deg,#0284c7,#38bdf8);color:#fff;font-size:12px;font-weight:800;cursor:pointer}
 #fx{position:fixed;inset:0;pointer-events:none;z-index:10}
 </style>
 </head>
 <body>
+<canvas id="snow"></canvas>
 <canvas id="fx"></canvas>
 <div class="top">
   <a href="../index.html" class="pill">← Orqaga</a>
-  <div style="font-weight:800;font-size:15px">XO ONLINE ARENA</div>
+  <div style="font-weight:800;font-size:15px">❄️ XO WINTER ARENA</div>
   <button class="pill" id="sndBtn" onclick="toggleSnd()">🔊</button>
 </div>
 
 <div class="mode-box" id="modeBox">
-  <div class="hero-ico"><span style="color:#38bdf8">X</span><span style="color:#fbbf24">O</span></div>
-  <h2 style="font-size:19px;font-weight:800;margin-bottom:3px">O'yin rejimini tanlang</h2>
-  <p style="font-size:11px;color:#94a3b8;margin-bottom:10px">Jonli raqiblar, do'stlar yoki aqlli botlar</p>
+  <div class="hero-ico"><span style="color:#7dd3fc">X</span><span style="color:#fde047">O</span></div>
+  <h2 style="font-size:19px;font-weight:800;margin-bottom:3px">❄️ O'yin rejimini tanlang</h2>
+  <p style="font-size:11px;color:#bae6fd;margin-bottom:10px">Jonli raqiblar, do'stlar yoki aqlli botlar</p>
 
   <button class="m-card rnd" onclick="findRandom()">
-    <div class="m-left"><div class="m-ico">🌐</div><div><div style="font-size:13px;font-weight:800">Tasodifiy Raqib (Online)</div><div style="font-size:10px;color:#94a3b8">Jonli o'yinchi bilan avtomatik bahs</div></div></div>
+    <div class="m-left"><div class="m-ico">🌐</div><div><div style="font-size:13px;font-weight:800">Tasodifiy Raqib (Online)</div><div style="font-size:10px;color:#bae6fd">Jonli o'yinchi bilan avtomatik bahs</div></div></div>
     <span class="badge">+300 🪙</span>
   </button>
 
   <button class="m-card frd" onclick="inviteFriend()">
-    <div class="m-left"><div class="m-ico">👥</div><div><div style="font-size:13px;font-weight:800">Do'stni Chaqirish (TG Chat)</div><div style="font-size:10px;color:#94a3b8">Chatdan tanlab 1 vs 1 o'ynash</div></div></div>
+    <div class="m-left"><div class="m-ico">👥</div><div><div style="font-size:13px;font-weight:800">Do'stni Chaqirish (TG Chat)</div><div style="font-size:10px;color:#bae6fd">Chatdan tanlab 1 vs 1 o'ynash</div></div></div>
     <span class="badge">1 vs 1</span>
   </button>
 
   <button class="m-card" onclick="startBot('easy')">
-    <div class="m-left"><div class="m-ico">🤖</div><div><div style="font-size:13px;font-weight:800">Bot — Oson</div><div style="font-size:10px;color:#94a3b8">Mashq qilish uchun</div></div></div>
+    <div class="m-left"><div class="m-ico">🤖</div><div><div style="font-size:13px;font-weight:800">Bot — Oson</div><div style="font-size:10px;color:#bae6fd">Mashq qilish uchun</div></div></div>
     <span class="badge">+100 🪙</span>
   </button>
 
   <button class="m-card hard" onclick="startBot('hard')">
-    <div class="m-left"><div class="m-ico">🧠</div><div><div style="font-size:13px;font-weight:800">Bot — Qiyin (Pro)</div><div style="font-size:10px;color:#94a3b8">Kuchli sun'iy intellekt</div></div></div>
+    <div class="m-left"><div class="m-ico">🧠</div><div><div style="font-size:13px;font-weight:800">Bot — Qiyin (Pro)</div><div style="font-size:10px;color:#bae6fd">Kuchli sun'iy intellekt</div></div></div>
     <span class="badge">+500 🪙</span>
   </button>
 </div>
 
 <div class="game-area" id="gameArea">
   <div class="vs-bar">
-    <span style="color:#38bdf8" id="p1Name">Siz (X)</span>
-    <span style="color:#64748b">VS</span>
-    <span style="color:#fbbf24" id="p2Name">Raqib (O)</span>
+    <span style="color:#7dd3fc" id="p1Name">Siz (X)</span>
+    <span style="color:#94a3b8">VS</span>
+    <span style="color:#fde047" id="p2Name">Raqib (O)</span>
   </div>
   <div class="status" id="status">Sizning navbatingiz (X)</div>
   <div class="board" id="board"></div>
 
   <div class="chat-box">
-    <div class="chat-log" id="chatLog"><div style="color:#64748b">💬 Raqibga stiker yoki SMS yozing...</div></div>
+    <div class="chat-log" id="chatLog"><div style="color:#94a3b8">💬 Raqibga stiker yoki SMS yozing...</div></div>
     <div class="stk-row">
       <button class="stk" onclick="sendChat('😂')">😂</button>
       <button class="stk" onclick="sendChat('🔥')">🔥</button>
       <button class="stk" onclick="sendChat('😎')">😎</button>
       <button class="stk" onclick="sendChat('👏')">👏</button>
       <button class="stk" onclick="sendChat('😭')">😭</button>
-      <button class="stk" onclick="sendChat('🤬')">🤬</button>
+      <button class="stk" onclick="sendChat('❄️')">❄️</button>
     </div>
     <div class="sms-row">
       <input class="sms-inp" id="smsInp" placeholder="Xabar yozing...">
@@ -102,15 +105,19 @@ body{background:radial-gradient(circle at 50% 0%,#1b357a 0%,#08112b 50%,#030714 
   </div>
 
   <button class="btn" onclick="resetMatch()">🔄 Qayta o'ynash</button>
-  <button class="btn" style="background:rgba(255,255,255,.08);box-shadow:none" onclick="changeMode()">⚙️ Rejimni o'zgartirish</button>
+  <button class="btn" style="background:rgba(255,255,255,.12);box-shadow:none" onclick="changeMode()">⚙️ Rejimni o'zgartirish</button>
 </div>
 
-<div style="font-size:10px;color:#64748b;letter-spacing:1px">SILVER GAMING • ONLINE</div>
+<div style="font-size:10px;color:#93c5fd;letter-spacing:1px;z-index:2">SILVER GAMING • WINTER EDITION</div>
 <script>
 const DB="https://silver-gaming-850c4-default-rtdb"+".firebaseio.com";
 let board=Array(9).fill(''),turn='X',mode='easy',active=false,snd=true,winLine=[],room=null,mySym='X',poll=null,lastChat=0,myName="O'yinchi";
 const wins=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
 const actx=new(window.AudioContext||window.webkitAudioContext)();
+
+const sc=document.getElementById('snow'),sctx=sc.getContext('2d');sc.width=innerWidth;sc.height=innerHeight;
+let fl=Array.from({length:55},()=>({x:Math.random()*sc.width,y:Math.random()*sc.height,r:Math.random()*2.5+1,v:Math.random()*1.2+.4}));
+(function snow(){sctx.clearRect(0,0,sc.width,sc.height);sctx.fillStyle='rgba(255,255,255,.75)';fl.forEach(f=>{sctx.beginPath();sctx.arc(f.x,f.y,f.r,0,6.28);sctx.fill();f.y+=f.v;if(f.y>sc.height)f.y=0;});requestAnimationFrame(snow);})();
 
 window.onload=()=>{
   const tg=window.Telegram&&window.Telegram.WebApp;
@@ -256,11 +263,11 @@ async function sendChat(m){
   addLog(myName,m);beep(680);
   if(mode==='online'&&room)await fetch(`${DB}/xo_rooms/${room}/c.json`,{method:'PUT',body:JSON.stringify({id:Date.now(),u:myName,m})});
 }
-function addLog(u,m){const l=document.getElementById('chatLog');l.innerHTML+=`<div><b style="color:#38bdf8">${u}:</b> ${m}</div>`;l.scrollTop=l.scrollHeight;}
+function addLog(u,m){const l=document.getElementById('chatLog');l.innerHTML+=`<div><b style="color:#7dd3fc">${u}:</b> ${m}</div>`;l.scrollTop=l.scrollHeight;}
 
 function boom(){
   const cv=document.getElementById('fx'),ctx=cv.getContext('2d');cv.width=innerWidth;cv.height=innerHeight;
-  const cols=['#38bdf8','#fbbf24','#10b981','#f43f5e','#a855f7'];
+  const cols=['#7dd3fc','#fde047','#10b981','#f43f5e','#a855f7'];
   let pts=Array.from({length:70},()=>({x:cv.width/2,y:cv.height/2,vx:(Math.random()-.5)*14,vy:(Math.random()-.7)*14,c:cols[Math.floor(Math.random()*5)],s:Math.random()*6+4}));
   let t=0;(function anim(){ctx.clearRect(0,0,cv.width,cv.height);pts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.35;ctx.fillStyle=p.c;ctx.fillRect(p.x,p.y,p.s,p.s);});if(++t<60)requestAnimationFrame(anim);else ctx.clearRect(0,0,cv.width,cv.height);})();
 }
