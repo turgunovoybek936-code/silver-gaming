@@ -89,7 +89,7 @@ body{background:radial-gradient(circle at top,#1c2841 0%,#090d16 55%,#030508 100
 <div style="font-size:10px;color:#9ca3af;letter-spacing:1px;z-index:2">SILVER GAMING • MARBLE EDITION</div>
 <script>
 const DB="https://silver-gaming-850c4-default-rtdb"+".firebaseio.com";
-let bd=[],turn='w',sel=null,moves=[],mode='easy',myCol='w',room=null,poll=null,lastChat=0,snd=true,myName="O'yinchi";
+let bd=[],turn='w',sel=null,moves=[],mode='easy',myCol='w',room=null,poll=null,lastChat=0,snd=true,locked=false,myName="O'yinchi";
 const actx=new(window.AudioContext||window.webkitAudioContext)();
 
 const sc=document.getElementById('snow'),sctx=sc.getContext('2d');sc.width=innerWidth;sc.height=innerHeight;
@@ -148,7 +148,7 @@ function inviteFriend(){
 }
 
 async function createRoom(id,wt){
-  mode='online';room=id;myCol='w';initBd();turn='w';
+  mode='online';room=id;myCol='w';initBd();turn='w';locked=false;
   await fetch(`${DB}/sh_rooms/${id}.json`,{method:'PUT',body:JSON.stringify({b:bd,t:'w',p1:myName,p2:'',c:null})});
   showArena(wt);document.getElementById('status').innerText='⏳ '+wt;draw();startPoll();
 }
@@ -170,38 +170,56 @@ function startPoll(){
     if(d.p2&&myCol==='w')document.getElementById('p2Name').innerText='🟡 '+d.p2;
     if(d.c&&d.c.id!==lastChat){lastChat=d.c.id;addLog(d.c.u,d.c.m);beep(620);}
     if(JSON.stringify(d.b)!==JSON.stringify(bd)||d.t!==turn){
-      bd=d.b;turn=d.t;sel=null;moves=[];draw();
-      document.getElementById('status').innerText=!d.p2?'⏳ Raqib kutilmoqda...':turn===myCol?'Sizning navbatingiz':'Raqib o\'ylamoqda...';
+      bd=d.b;turn=d.t;sel=null;moves=[];locked=false;draw();
+      if(!checkWin())document.getElementById('status').innerText=!d.p2?'⏳ Raqib kutilmoqda...':turn===myCol?(mustCapture(myCol)?'⚠️ Urib olish majburiy!':'Sizning navbatingiz'):'Raqib o\'ylamoqda...';
     }
   },1000);
 }
 
 function changeMode(){clearInterval(poll);room=null;document.getElementById('gameArea').style.display='none';document.getElementById('modeBox').style.display='flex';}
 async function resetMatch(){
-  initBd();turn='w';sel=null;moves=[];
+  initBd();turn='w';sel=null;moves=[];locked=false;
   if(mode==='online'&&room)await fetch(`${DB}/sh_rooms/${room}.json`,{method:'PATCH',body:JSON.stringify({b:bd,t:'w'})});
   else{document.getElementById('status').innerText='Kumush donalar navbati';draw();}
 }
 
-function getMoves(r,c,b=bd){
+function getMoves(r,c,b=bd,onlyCaps=false){
   const p=b[r][c];if(!p)return[];
   let res=[],caps=[];
-  const dirs=p.k?[[-1,-1],[-1,1],[1,-1],[1,1]]:p.c==='w'?[[-1,-1],[-1,1]]:[[1,-1],[1,1]];
   const allDirs=[[-1,-1],[-1,1],[1,-1],[1,1]];
-  allDirs.forEach(([dr,dc])=>{
-    let nr=r+dr,nc=c+dc,jr=r+dr*2,jc=c+dc*2;
-    if(jr>=0&&jr<8&&jc>=0&&jc<8&&b[nr][nc]&&b[nr][nc].c!==p.c&&!b[jr][jc])caps.push({r:jr,c:jc,cr:nr,cc:nc});
-  });
-  if(caps.length)return caps;
-  dirs.forEach(([dr,dc])=>{
-    let nr=r+dr,nc=c+dc;
-    if(nr>=0&&nr<8&&nc>=0&&nc<8&&!b[nr][nc])res.push({r:nr,c:nc});
-  });
-  return res;
+  if(p.k){
+    allDirs.forEach(([dr,dc])=>{
+      let nr=r+dr,nc=c+dc,found=null;
+      while(nr>=0&&nr<8&&nc>=0&&nc<8){
+        if(!b[nr][nc]){
+          if(found)caps.push({r:nr,c:nc,cr:found.r,cc:found.c});
+          else if(!onlyCaps)res.push({r:nr,c:nc});
+        }else if(b[nr][nc].c!==p.c&&!found){found={r:nr,c:nc};}
+        else break;
+        nr+=dr;nc+=dc;
+      }
+    });
+  }else{
+    allDirs.forEach(([dr,dc])=>{
+      let nr=r+dr,nc=c+dc,jr=r+dr*2,jc=c+dc*2;
+      if(jr>=0&&jr<8&&jc>=0&&jc<8&&b[nr][nc]&&b[nr][nc].c!==p.c&&!b[jr][jc])caps.push({r:jr,c:jc,cr:nr,cc:nc});
+    });
+    if(!onlyCaps){
+      const dirs=p.c==='w'?[[-1,-1],[-1,1]]:[[1,-1],[1,1]];
+      dirs.forEach(([dr,dc])=>{let nr=r+dr,nc=c+dc;if(nr>=0&&nr<8&&nc>=0&&nc<8&&!b[nr][nc])res.push({r:nr,c:nc});});
+    }
+  }
+  return caps.length?caps:(onlyCaps?[]:res);
+}
+
+function mustCapture(col){
+  for(let r=0;r<8;r++)for(let c=0;c<8;c++)if(bd[r][c]?.c===col&&getMoves(r,c,bd,true).length)return true;
+  return false;
 }
 
 function draw(){
   const el=document.getElementById('board');el.innerHTML='';
+  const force=mustCapture(turn);
   for(let r=0;r<8;r++)for(let c=0;c<8;c++){
     const sq=document.createElement('div');
     const isHl=moves.some(m=>m.r===r&&m.c===c);
@@ -209,7 +227,9 @@ function draw(){
     const p=bd[r][c];
     if(p){
       const pc=document.createElement('div');
+      const canCap=force&&p.c===turn&&getMoves(r,c,bd,true).length;
       pc.className='pc '+p.c+(sel&&sel.r===r&&sel.c===c?' sel':'');
+      if(canCap)pc.style.boxShadow='0 0 12px #ef4444';
       pc.innerText=p.k?'👑':'';
       sq.appendChild(pc);
     }
@@ -223,36 +243,56 @@ async function tap(r,c){
   const mv=moves.find(m=>m.r===r&&m.c===c);
   if(mv&&sel){
     const p=bd[sel.r][sel.c];bd[sel.r][sel.c]=null;bd[r][c]=p;
-    if(mv.cr!==undefined){bd[mv.cr][mv.cc]=null;beep(650);}else beep(460);
+    let captured=false;
+    if(mv.cr!==undefined){bd[mv.cr][mv.cc]=null;captured=true;beep(680);}else beep(460);
     if((p.c==='w'&&r===0)||(p.c==='b'&&r===7))p.k=true;
-    sel=null;moves=[];turn=turn==='w'?'b':'w';draw();
+    const moreCaps=captured?getMoves(r,c,bd,true):[];
+    if(moreCaps.length){
+      sel={r,c};moves=moreCaps;locked=true;draw();
+      document.getElementById('status').innerText='🔥 Yana urib olish majburiy!';
+      return;
+    }
+    locked=false;sel=null;moves=[];turn=turn==='w'?'b':'w';draw();
     if(checkWin())return;
     if(mode==='online'&&room)await fetch(`${DB}/sh_rooms/${room}.json`,{method:'PATCH',body:JSON.stringify({b:bd,t:turn})});
-    else if(mode==='local')document.getElementById('status').innerText=turn==='w'?'Kumush navbati':'Qora-Oltin navbati';
+    else if(mode==='local')document.getElementById('status').innerText=(turn==='w'?'Kumush':'Qora-Oltin')+(mustCapture(turn)?' (⚠️ Urib olish majburiy!)':' navbati');
     else{document.getElementById('status').innerText='Bot o\'ylamoqda...';setTimeout(botTurn,450);}
     return;
   }
+  if(locked)return;
   const p=bd[r][c];
-  if(p&&p.c===turn){sel={r,c};moves=getMoves(r,c);beep(380);draw();}
+  if(p&&p.c===turn){
+    const force=mustCapture(turn);
+    const mvs=getMoves(r,c,bd,force);
+    if(force&&!mvs.length){document.getElementById('status').innerText='⚠️ Urib olish majburiy! Qizil yonib turgan donani tanlang';beep(220);return;}
+    sel={r,c};moves=mvs;beep(380);draw();
+  }
 }
 
 function botTurn(){
   let all=[];
-  for(let r=0;r<8;r++)for(let c=0;c<8;c++)if(bd[r][c]?.c==='b')getMoves(r,c).forEach(m=>all.push({fr:r,fc:c,m}));
+  const force=mustCapture('b');
+  for(let r=0;r<8;r++)for(let c=0;c<8;c++)if(bd[r][c]?.c==='b')getMoves(r,c,bd,force).forEach(m=>all.push({fr:r,fc:c,m}));
   if(!all.length){checkWin();return;}
-  const caps=all.filter(x=>x.m.cr!==undefined);
-  const pick=caps.length?caps[0]:all[Math.floor(Math.random()*all.length)];
+  const pick=all[Math.floor(Math.random()*all.length)];
   const p=bd[pick.fr][pick.fc];bd[pick.fr][pick.fc]=null;bd[pick.m.r][pick.m.c]=p;
-  if(pick.m.cr!==undefined)bd[pick.m.cr][pick.m.cc]=null;
+  let cap=false;
+  if(pick.m.cr!==undefined){bd[pick.m.cr][pick.m.cc]=null;cap=true;}
   if(pick.m.r===7)p.k=true;
+  draw();
+  if(cap&&getMoves(pick.m.r,pick.m.c,bd,true).length){setTimeout(botTurn,400);return;}
   turn='w';beep(340);draw();
-  if(!checkWin())document.getElementById('status').innerText='Sizning navbatingiz';
+  if(!checkWin())document.getElementById('status').innerText=mustCapture('w')?'⚠️ Sizda urib olish majburiy!':'Sizning navbatingiz';
 }
 
 function checkWin(){
-  let w=0,b=0;
-  for(let r=0;r<8;r++)for(let c=0;c<8;c++){if(bd[r][c]?.c==='w')w++;if(bd[r][c]?.c==='b')b++;}
-  if(!w||!b){document.getElementById('status').innerText=!b?'🎉 KUMUSH G\'ALABA QOZONDI! +400 🪙':'🏆 QORA-OLTIN G\'ALABA QOZONDI!';return true;}
+  let w=0,b=0,wm=0,bm=0;
+  for(let r=0;r<8;r++)for(let c=0;c<8;c++){
+    if(bd[r][c]?.c==='w'){w++;if(getMoves(r,c).length)wm++;}
+    if(bd[r][c]?.c==='b'){b++;if(getMoves(r,c).length)bm++;}
+  }
+  if(!b||!bm){document.getElementById('status').innerText='🎉 KUMUSH G\'ALABA QOZONDI! +400 🪙';return true;}
+  if(!w||!wm){document.getElementById('status').innerText='🏆 QORA-OLTIN G\'ALABA QOZONDI!';return true;}
   return false;
 }
 
