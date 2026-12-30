@@ -258,8 +258,10 @@ async function initApp(){
   document.getElementById('pName').innerText=uname;
   document.getElementById('pId').innerText='Telegram ID: '+uid;
   document.getElementById('refUrl').innerText='https://t.me'+'/Silver_GamingBot?start='+uid;
-  drawG();drawS();
-}
+  
+function openG(s){const g=JSON.parse(decodeURIComponent(s));if(g.url)window.location.href=g.url;else msg(g.n+' tez orada ulanadi!');}
+function drawG(f='all'){const b=document.getElementById('gBox');b.innerHTML='';(f==='all'?games:games.filter(x=>x.c===f)).forEach(g=>{const fb=g.alt?`onerror="this.onerror=null;this.src='${g.alt}'"`:'';b.innerHTML+=`<div class="g-card" onclick="openG('${encodeURIComponent(JSON.stringify(g))}')"><img src="${g.i}" ${fb}><div class="g-ft"><span>${g.n}</span><span>➔</span></div></div>`;});}
+
 
 function msg(t){if(window.Telegram&&window.Telegram.WebApp)window.Telegram.WebApp.showAlert(t);else alert(t);}
 function openG(g){if(g.url)window.location.href=g.url;else msg(g.n+' tez orada ulanadi!');}
