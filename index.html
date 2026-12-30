@@ -264,8 +264,7 @@ function drawG(f='all'){const b=document.getElementById('gBox');b.innerHTML='';(
 
 
 function msg(t){if(window.Telegram&&window.Telegram.WebApp)window.Telegram.WebApp.showAlert(t);else alert(t);}
-function openG(g){if(g.url)window.location.href=g.url;else msg(g.n+' tez orada ulanadi!');}
-function drawG(f='all'){const b=document.getElementById('gBox');b.innerHTML='';(f==='all'?games:games.filter(x=>x.c===f)).forEach(g=>{const fb=g.alt?`onerror="this.onerror=null;this.src='${g.alt}'"`:'';b.innerHTML+=`<div class="g-card" onclick='openG(${JSON.stringify(g)})'><img src="${g.i}" ${fb}><div class="g-ft"><span>${g.n}</span><span>➔</span></div></div>`;});}
+
 
 function drawS(){
   const b=document.getElementById('sBox');b.innerHTML='';
