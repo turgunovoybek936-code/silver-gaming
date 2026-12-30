@@ -3,62 +3,67 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Silver Gaming</title>
+<title>Silver Gaming - Winter Edition</title>
 <script>
 const s1=document.createElement('script');s1.src='https://telegram.org'+'/js/telegram-web-app.js';document.head.appendChild(s1);
 </script>
 <style>
-:root{--bg:radial-gradient(circle at top,#0e1d42 0%,#050a18 70%);--card:#0c1631;--blue:#00a8ff;--gold:#f5b041}
+:root{--bg:radial-gradient(ellipse at top,#1b3973 0%,#0b1938 50%,#040917 100%);--card:rgba(13,27,62,.82);--blue:#38bdf8;--gold:#fbbf24}
 *{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,sans-serif;-webkit-tap-highlight-color:transparent}
-body{background:var(--bg);color:#fff;min-height:100vh;padding-bottom:88px}
-.hdr{display:flex;justify-content:space-between;align-items:center;padding:11px 14px;background:rgba(5,10,24,.94);position:sticky;top:0;z-index:99;border-bottom:1px solid rgba(0,168,255,.25)}
+body{background:var(--bg);color:#fff;min-height:100vh;padding-bottom:88px;overflow-x:hidden}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:1}
+.hdr{display:flex;justify-content:space-between;align-items:center;padding:11px 14px;background:rgba(6,14,34,.92);backdrop-filter:blur(14px);position:sticky;top:0;z-index:99;border-bottom:1px solid rgba(186,230,253,.22)}
 .brd{display:flex;align-items:center;gap:8px}
 .ico{width:34px;height:34px;border-radius:50%;border:2px solid var(--blue);display:flex;align-items:center;justify-content:center;background:#091124;font-size:17px}
 .bdg{display:none;font-size:8px;font-weight:900;padding:2px 5px;border-radius:5px;color:#000;margin-left:3px}
-.b-vip{background:var(--gold)}.b-adm{background:#00f2fe}
-.bal{display:flex;align-items:center;gap:5px;background:#101c38;border:1px solid rgba(245,176,65,.45);padding:5px 10px;border-radius:18px;font-weight:800;font-size:12px}
-.pg{display:none}.pg.act{display:block}
-.box{margin:11px 14px;padding:14px;border-radius:16px;background:linear-gradient(135deg,#15254d,#0a1229);border:1px solid rgba(0,168,255,.35)}
-.box.gld{border-color:rgba(245,176,65,.6)}
-.btn{background:linear-gradient(135deg,#0077cc,#00a8ff);color:#fff;border:none;padding:8px 14px;border-radius:12px;font-size:11px;font-weight:800;cursor:pointer}
-.btn.gld{background:linear-gradient(90deg,#f39c12,#f1c40f);color:#000}
-.btn.grn{background:#27ae60}
+.b-vip{background:var(--gold)}.b-adm{background:#7dd3fc}
+.bal{display:flex;align-items:center;gap:5px;background:#101c38;border:1px solid rgba(251,191,36,.45);padding:5px 10px;border-radius:18px;font-weight:800;font-size:12px}
+.pg{display:none;position:relative;z-index:2}.pg.act{display:block}
+.box{margin:11px 14px;padding:14px;border-radius:18px;background:rgba(16,32,70,.75);backdrop-filter:blur(14px);border:1px solid rgba(186,230,253,.25)}
+.box.gld{border-color:rgba(251,191,36,.6);background:linear-gradient(135deg,rgba(36,48,88,.85),rgba(12,22,52,.9))}
+.btn{background:linear-gradient(135deg,#0284c7,#38bdf8);color:#fff;border:none;padding:8px 14px;border-radius:12px;font-size:11px;font-weight:800;cursor:pointer}
+.btn.gld{background:linear-gradient(90deg,#f59e0b,#fbbf24);color:#000}
+.btn.grn{background:#10b981}
 .flt{display:flex;gap:7px;padding:4px 14px 10px;overflow-x:auto}
-.f-btn{background:#101c38;border:1px solid rgba(0,168,255,.25);color:#a3b8d4;padding:6px 12px;border-radius:10px;font-size:11px;font-weight:700;white-space:nowrap;cursor:pointer}
-.f-btn.act{background:linear-gradient(135deg,#0077cc,#00a8ff);color:#fff}
+.f-btn{background:rgba(16,32,70,.8);border:1px solid rgba(186,230,253,.2);color:#bae6fd;padding:6px 12px;border-radius:10px;font-size:11px;font-weight:700;white-space:nowrap;cursor:pointer}
+.f-btn.act{background:linear-gradient(135deg,#0284c7,#38bdf8);color:#fff}
 .sec-h{display:flex;justify-content:space-between;align-items:center;padding:8px 14px;font-weight:800;font-size:14px}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;padding:0 14px}
-.g-card{background:var(--card);border:1px solid rgba(0,168,255,.35);border-radius:13px;overflow:hidden;position:relative;aspect-ratio:1/1.08;cursor:pointer}
+.g-card{background:var(--card);border:1px solid rgba(186,230,253,.28);border-radius:14px;overflow:hidden;position:relative;aspect-ratio:1/1.08;cursor:pointer}
 .g-card img{width:100%;height:100%;object-fit:cover}
 .g-ft{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(to top,rgba(3,8,20,.96) 55%,transparent);padding:14px 6px 5px;display:flex;justify-content:space-between;font-size:10px;font-weight:800}
 .s-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;padding:0 14px}
-.s-card{background:var(--card);border-radius:14px;padding:10px;border:1px solid rgba(0,168,255,.3);display:flex;flex-direction:column;gap:5px}
+.s-card{background:var(--card);border-radius:14px;padding:10px;border:1px solid rgba(186,230,253,.25);display:flex;flex-direction:column;gap:5px}
 .s-card.vip{border-color:var(--gold)}
-.s-prev{height:78px;border-radius:10px;position:relative;display:flex;align-items:center;justify-content:center;font-size:36px;background:rgba(255,255,255,.04);overflow:hidden}
+.s-prev{height:82px;border-radius:10px;position:relative;display:flex;align-items:center;justify-content:center;font-size:36px;background:rgba(255,255,255,.05);overflow:hidden}
 .s-prev img{width:100%;height:100%;object-fit:cover}
 .s-tag{position:absolute;top:5px;right:5px;background:var(--gold);color:#000;font-size:8px;font-weight:900;padding:2px 5px;border-radius:5px}
 .s-game{font-size:9px;color:var(--blue);font-weight:800;text-transform:uppercase}
-.c-card{margin:10px 14px;padding:14px;border-radius:16px;background:linear-gradient(135deg,#101e42,#091229);border:1px solid rgba(0,168,255,.4);display:flex;align-items:center;justify-content:space-between;gap:10px}
+.c-card{margin:10px 14px;padding:14px;border-radius:16px;background:rgba(16,32,70,.82);border:1px solid rgba(186,230,253,.3);display:flex;align-items:center;justify-content:space-between;gap:10px}
 .c-card.vip{border:1.5px solid var(--gold);background:linear-gradient(135deg,#2e2107,#120d03)}
-.c-ico{font-size:36px;width:54px;height:54px;border-radius:14px;background:rgba(255,255,255,.06);display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.inp{width:100%;padding:9px;margin-top:7px;border-radius:9px;border:1px solid rgba(0,168,255,.4);background:#060d1f;color:#fff;font-size:12px}
-.modal{position:fixed;inset:0;background:rgba(2,6,16,.93);z-index:999;display:none;align-items:center;justify-content:center;padding:16px}
+.c-ico{font-size:36px;width:54px;height:54px;border-radius:14px;background:rgba(255,255,255,.07);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.inp{width:100%;padding:9px;margin-top:7px;border-radius:9px;border:1px solid rgba(186,230,253,.3);background:#060d1f;color:#fff;font-size:12px}
+.modal{position:fixed;inset:0;background:rgba(2,6,16,.92);backdrop-filter:blur(8px);z-index:999;display:none;align-items:center;justify-content:center;padding:14px}
 .modal.open{display:flex}
-.m-box{width:100%;max-width:350px;background:#131f3d;border:2px solid var(--gold);border-radius:20px;padding:20px;text-align:center;position:relative}
-.nav{position:fixed;bottom:0;left:0;right:0;background:rgba(7,14,32,.97);border-top:1px solid rgba(0,168,255,.3);display:flex;justify-content:space-around;align-items:center;padding:7px 0 11px;z-index:100}
-.n-it{display:flex;flex-direction:column;align-items:center;gap:2px;color:#7f9cc0;font-size:10px;font-weight:700;cursor:pointer;width:20%}
+.m-box{width:100%;max-width:360px;background:linear-gradient(160deg,#152854,#09132b);border:1.5px solid var(--gold);border-radius:24px;padding:18px;position:relative;box-shadow:0 25px 50px rgba(0,0,0,.7)}
+.p-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:10px 0}
+.p-card{background:rgba(255,255,255,.06);border:1.5px solid rgba(186,230,253,.2);border-radius:14px;padding:10px 6px;text-align:center;cursor:pointer}
+.p-card.sel{border-color:var(--gold);background:rgba(251,191,36,.16)}
+.nav{position:fixed;bottom:0;left:0;right:0;background:rgba(6,14,34,.96);border-top:1px solid rgba(186,230,253,.25);display:flex;justify-content:space-around;align-items:center;padding:7px 0 11px;z-index:100}
+.n-it{display:flex;flex-direction:column;align-items:center;gap:2px;color:#93c5fd;font-size:10px;font-weight:700;cursor:pointer;width:20%}
 .n-it span:first-child{font-size:17px}
-.n-it.act{color:var(--blue)}
-.n-mid{width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,#0077cc,#00d2ff);border:2px solid #fff;display:flex;align-items:center;justify-content:center;font-size:20px;margin-top:-18px}
+.n-it.act{color:#fff}
+.n-mid{width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,#0284c7,#38bdf8);border:2px solid #fff;display:flex;align-items:center;justify-content:center;font-size:20px;margin-top:-18px}
 </style>
 </head>
 <body>
+<canvas id="snow"></canvas>
 <div class="hdr">
   <div class="brd">
     <div class="ico">👑</div>
     <div>
       <div style="font-size:14px;font-weight:800">SILVER GAMING<span class="bdg b-vip" id="bVip">VIP</span><span class="bdg b-adm" id="bAdm">ADMIN</span></div>
-      <div style="font-size:9px;color:#7f9cc0">PLAY • COMPETE • WIN</div>
+      <div style="font-size:9px;color:#93c5fd">❄️ WINTER ROYAL EDITION</div>
     </div>
   </div>
   <div class="bal">🪙 <span id="uCoins">12,450</span></div>
@@ -67,7 +72,7 @@ body{background:var(--bg);color:#fff;min-height:100vh;padding-bottom:88px}
 <div id="p-home" class="pg act">
   <div class="box gld">
     <div style="color:var(--gold);font-size:11px;font-weight:800">👑 PREMIUM VIP MEMBERSHIP</div>
-    <div style="font-size:11px;color:#d0dceb;margin-top:5px;line-height:1.4">✓ Tangaga sotilmaydigan VIP skinlar<br>✓ Har kuni bepul VIP Sandiq (Case Drop)<br>✓ Barcha 15 o'yinda oltin toj belgisi</div>
+    <div style="font-size:11px;color:#e0f2fe;margin-top:5px;line-height:1.4">✓ Tangaga sotilmaydigan VIP skinlar<br>✓ Har kuni bepul VIP Sandiq (Case Drop)<br>✓ Barcha 15 o'yinda oltin toj belgisi</div>
     <div style="display:flex;gap:8px;margin-top:9px">
       <button class="btn gld" onclick="openVip()">VIP SOTIB OLISH &gt;</button>
       <button class="btn grn" id="dailyBtn" onclick="claimDaily()">🎁 KUNLIK BONUS (+500)</button>
@@ -87,11 +92,11 @@ body{background:var(--bg);color:#fff;min-height:100vh;padding-bottom:88px}
 </div>
 
 <div id="p-case" class="pg">
-  <div class="sec-h"><span>🎁 CASE DROP (SANDIQLAR)</span><span style="color:var(--gold);font-size:10px">OMADNI SINANG</span></div>
+  <div class="sec-h"><span>🎁 CASE DROP (SANDIQLAR)</span><span style="color:var(--gold);font-size:10px">SKIN VA TANGALAR</span></div>
   <div class="c-card">
     <div style="display:flex;align-items:center;gap:10px">
       <div class="c-ico">📦</div>
-      <div><b style="font-size:13px">Oddiy Sandiq</b><div style="font-size:10px;color:#8da6c7">500 - 4,000 tanga yoki oddiy skinlar</div></div>
+      <div><b style="font-size:13px">Oddiy Sandiq</b><div style="font-size:10px;color:#bae6fd">Oddiy skinlar yoki 500 - 4,000 tanga</div></div>
     </div>
     <button class="btn" onclick="openCase('basic',1500)">1,500 🪙</button>
   </div>
@@ -99,7 +104,7 @@ body{background:var(--bg);color:#fff;min-height:100vh;padding-bottom:88px}
   <div class="c-card">
     <div style="display:flex;align-items:center;gap:10px">
       <div class="c-ico">🧰</div>
-      <div><b style="font-size:13px;color:#4facfe">Oltin Sandiq (Epic)</b><div style="font-size:10px;color:#8da6c7">3,000 - 15,000 tanga va nodir jihozlar</div></div>
+      <div><b style="font-size:13px;color:#7dd3fc">Oltin Sandiq (Epic)</b><div style="font-size:10px;color:#bae6fd">Nodir skinlar yoki 3,000 - 15,000 tanga</div></div>
     </div>
     <button class="btn" onclick="openCase('epic',5000)">5,000 🪙</button>
   </div>
@@ -107,7 +112,7 @@ body{background:var(--bg);color:#fff;min-height:100vh;padding-bottom:88px}
   <div class="c-card vip">
     <div style="display:flex;align-items:center;gap:10px">
       <div class="c-ico">👑</div>
-      <div><b style="font-size:13px;color:var(--gold)">VIP Qirollik Sandig'i</b><div style="font-size:10px;color:#e6d5b8">Tangaga sotilmaydigan VIP skinlar!</div></div>
+      <div><b style="font-size:13px;color:var(--gold)">VIP Qirollik Sandig'i</b><div style="font-size:10px;color:#fde68a">Tangaga sotilmaydigan VIP skinlar!</div></div>
     </div>
     <button class="btn gld" onclick="openCase('vip',0)">VIP OCHISH</button>
   </div>
@@ -122,21 +127,21 @@ body{background:var(--bg);color:#fff;min-height:100vh;padding-bottom:88px}
   <div class="box" style="text-align:center">
     <div style="font-size:34px">🧑‍🚀</div>
     <h3 id="pName" style="margin-top:4px">O'yinchi</h3>
-    <p style="font-size:11px;color:#8da6c7;margin-top:3px" id="pId">ID: ...</p>
+    <p style="font-size:11px;color:#93c5fd;margin-top:3px" id="pId">ID: ...</p>
     <div style="margin-top:8px;font-size:11px;color:var(--gold);font-weight:800" id="pStat">Oddiy hisob</div>
   </div>
 
   <div class="box">
     <b style="font-size:13px;color:var(--blue)">👥 DO'STLARNI TAKLIF QILISH (+1,000 🪙)</b>
-    <p style="font-size:11px;color:#c2d4eb;margin-top:5px">Har bir taklif qilingan do'stingiz uchun 1,000 tanga olasiz!</p>
+    <p style="font-size:11px;color:#e0f2fe;margin-top:5px">Har bir taklif qilingan do'stingiz uchun 1,000 tanga olasiz!</p>
     <div id="refUrl" style="background:#060d1f;padding:8px;border-radius:8px;font-size:10px;color:#9ed4ff;margin:8px 0;word-break:break-all"></div>
     <button class="btn" style="width:100%" onclick="copyRef()">🔗 HAVOLANI NUSXALASH</button>
   </div>
 
-  <div class="box" id="admBox" style="display:none;border-color:#00f2fe">
-    <b style="color:#00f2fe;font-size:13px">⚙️ LOYIHA EGASI (ADMIN PANEL)</b>
+  <div class="box" id="admBox" style="display:none;border-color:#7dd3fc">
+    <b style="color:#7dd3fc;font-size:13px">⚙️ LOYIHA EGASI (ADMIN PANEL)</b>
     <button class="btn" style="width:100%;margin-top:8px" onclick="addC()">+1,000,000 Tanga qo'shish</button>
-    <div style="margin-top:12px;border-top:1px solid rgba(255,255,255,.1);padding-top:10px">
+    <div style="margin-top:12px;border-top:1px solid rgba(255,255,255,.15);padding-top:10px">
       <b style="font-size:12px;color:var(--gold)">➕ YANGI SKIN QO'SHISH</b>
       <input class="inp" id="nsName" placeholder="Skin nomi (masalan: Oltin Kiyi)">
       <input class="inp" id="nsGame" placeholder="Qaysi o'yin (masalan: Bilyard)">
@@ -149,27 +154,31 @@ body{background:var(--bg);color:#fff;min-height:100vh;padding-bottom:88px}
 </div>
 
 <div class="modal" id="vMod">
-  <div class="m-box" style="text-align:left">
+  <div class="m-box">
     <button onclick="closeVip()" style="position:absolute;top:12px;right:12px;background:none;border:none;color:#fff;font-size:18px">✕</button>
-    <h3 style="color:var(--gold);font-size:18px;text-align:center">👑 SILVER VIP TARIFLARI</h3>
-    <p style="font-size:11px;color:#c2d4eb;margin:6px 0 10px;text-align:center">Muddat va to'lov turini tanlang:</p>
+    <h3 style="color:var(--gold);font-size:18px;text-align:center">👑 SILVER VIP CLUB</h3>
+    <p style="font-size:11px;color:#bae6fd;text-align:center;margin-top:2px">Tarifni tanlang va 1 bosishda to'lang</p>
 
-    <div style="display:flex;flex-direction:column;gap:7px">
-      <button class="btn" style="display:flex;justify-content:space-between;padding:11px;background:#0a1329;border:1px solid #00a8ff" onclick="selPlan('1 Oylik VIP','35,000 so\'m','175 Stars')"><span>⏳ 1 Oylik VIP</span><span style="color:var(--gold)">35,000 so'm</span></button>
-      <button class="btn" style="display:flex;justify-content:space-between;padding:11px;background:#241a05;border:1.5px solid var(--gold)" onclick="selPlan('3 Oylik VIP (TOP)','85,000 so\'m','420 Stars')"><span>🔥 3 Oylik VIP</span><span style="color:var(--gold)">85,000 so'm</span></button>
-      <button class="btn" style="display:flex;justify-content:space-between;padding:11px;background:#0a1329;border:1px solid #2ecc71" onclick="selPlan('Umrbod VIP','190,000 so\'m','950 Stars')"><span>♾️ Umrbod VIP</span><span style="color:#2ecc71">190,000 so'm</span></button>
-    </div>
-
-    <div id="payBox" style="display:none;margin-top:12px;padding-top:10px;border-top:1px solid rgba(255,255,255,.15)">
-      <div style="font-size:11px;color:var(--gold);font-weight:800;margin-bottom:6px" id="planTitle">Tanlangan tarif:</div>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
-        <button class="btn" style="background:#d97706" onclick="payCard('HUMO')">💳 HUMO</button>
-        <button class="btn" style="background:#7000ff" onclick="payCard('UZUM')">🟣 UZUM</button>
-        <button class="btn" style="background:#1e293b;border:1px solid #38bdf8" onclick="payCard('VISA')">🌐 VISA</button>
-        <button class="btn gld" onclick="payStars()">⭐ TG STARS</button>
+    <div class="p-grid">
+      <div class="p-card sel" id="pl1" onclick="selPlan(1,'1 Oylik VIP','35,000 so\'m','175 Stars')">
+        <div style="font-size:18px">⏳</div><div style="font-size:11px;font-weight:800;margin:3px 0">1 OY</div><div style="font-size:11px;color:var(--gold);font-weight:900">35,000</div>
       </div>
-      <div id="cardInfo" style="display:none;background:#060d1f;padding:9px;border-radius:10px;margin-top:8px;font-size:11px;line-height:1.4"></div>
+      <div class="p-card" id="pl2" onclick="selPlan(2,'3 Oylik VIP','85,000 so\'m','420 Stars')">
+        <div style="font-size:18px">🔥</div><div style="font-size:11px;font-weight:800;margin:3px 0">3 OY</div><div style="font-size:11px;color:var(--gold);font-weight:900">85,000</div>
+      </div>
+      <div class="p-card" id="pl3" onclick="selPlan(3,'Umrbod VIP','190,000 so\'m','950 Stars')">
+        <div style="font-size:18px">♾️</div><div style="font-size:11px;font-weight:800;margin:3px 0">UMRBOD</div><div style="font-size:11px;color:#6ee7b7;font-weight:900">190,000</div>
+      </div>
     </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px">
+      <button class="btn" style="background:#d97706" onclick="payCard('HUMO')">💳 HUMO</button>
+      <button class="btn" style="background:#7000ff" onclick="payCard('UZUM')">🟣 UZUM</button>
+      <button class="btn" style="background:#1e293b;border:1px solid #38bdf8" onclick="payCard('VISA')">🌐 VISA</button>
+      <button class="btn gld" onclick="payStars()">⭐ TG STARS</button>
+    </div>
+
+    <div id="cardInfo" style="display:none;background:#060d1f;padding:10px;border-radius:12px;margin-top:9px;font-size:11px;border:1px solid rgba(56,189,248,.3)"></div>
   </div>
 </div>
 
@@ -182,12 +191,17 @@ body{background:var(--bg);color:#fff;min-height:100vh;padding-bottom:88px}
 </div>
 <script>
 const OWNER_ID=7051057363;
-let st={coins:12450,vip:false,owned:['s1'],eq:{}},uname="O'yinchi",uid=0,isAdm=false,dailyDone=false,curPlan={};
+const DB="https://silver-gaming-850c4-default-rtdb"+".firebaseio.com";
+let st={coins:12450,vip:false,owned:['s1'],eq:{}},uname="O'yinchi",uid=0,isAdm=false,dailyDone=false,curPlan={n:'1 Oylik VIP',uzs:"35,000 so'm",stars:'175 Stars'};
+
+const sc=document.getElementById('snow'),sctx=sc.getContext('2d');sc.width=innerWidth;sc.height=innerHeight;
+let fl=Array.from({length:45},()=>({x:Math.random()*sc.width,y:Math.random()*sc.height,r:Math.random()*2.2+1,v:Math.random()*1.1+.4}));
+(function snow(){sctx.clearRect(0,0,sc.width,sc.height);sctx.fillStyle='rgba(255,255,255,.7)';fl.forEach(f=>{sctx.beginPath();sctx.arc(f.x,f.y,f.r,0,6.28);sctx.fill();f.y+=f.v;if(f.y>sc.height)f.y=0;});requestAnimationFrame(snow);})();
 
 const CARDS={
-  HUMO:'9860 1901 0669 3236 (HUMO)',
-  UZUM:'4916 9903 6583 5443 (UZUM)',
-  VISA:'4916 9903 6583 5443 (VISA)'
+  HUMO:'9860 1901 0669 3236',
+  UZUM:'4916 9903 6583 5443',
+  VISA:'4916 9903 6583 5443'
 };
 
 let skins=[
@@ -203,7 +217,7 @@ let skins=[
 ];
 
 const games=[
-  {n:'101',c:'karta',i:'images/Meta_AI_985661645_165680079235089.jpg'},
+  {n:'101',c:'karta',i:'images/Meta_AI_985661645_165680079235089.jpg',alt:'images/Meta_AI_985661645_165680079235089.png'},
   {n:'DURAK',c:'karta',i:'images/DURAK (1).png'},
   {n:'SVARA',c:'karta',i:'images/SVARA.png'},
   {n:'BURA',c:'karta',i:'images/image_10b63b71.jpg'},
@@ -220,20 +234,22 @@ const games=[
   {n:'MAFIA',c:'boshqa',i:'images/image_98fb783c.jpg'}
 ];
 
-function initApp(){
+async function initApp(){
   const tg=window.Telegram&&window.Telegram.WebApp;
   if(tg)tg.expand();
   const sp=tg?.initDataUnsafe?.start_param||'';
   if(sp.startsWith('xo_')){window.location.href='games/xo.html?room='+sp.slice(3);return;}
   const u=tg&&tg.initDataUnsafe?tg.initDataUnsafe.user:null;
   uid=u?u.id:OWNER_ID;uname=u?u.first_name:"Loyiha Egasi";isAdm=(uid===OWNER_ID);
+  const vDb=await fetch(`${DB}/vips/${uid}.json`).then(r=>r.json()).catch(()=>null);
+  if(vDb)st.vip=true;
   if(isAdm){
     st.coins=9999999;st.vip=true;st.owned=skins.map(x=>x.id);
     document.getElementById('bAdm').style.display='inline-block';
-    document.getElementById('bVip').style.display='inline-block';
     document.getElementById('admBox').style.display='block';
     document.getElementById('pStat').innerText='👑 LOYIHA EGASI (UMRBOD VIP + CHEKSIZ TANGA)';
   }
+  if(st.vip){document.getElementById('bVip').style.display='inline-block';if(!isAdm)document.getElementById('pStat').innerText='👑 SILVER VIP A\'ZO';}
   document.getElementById('uCoins').innerText=st.coins.toLocaleString();
   document.getElementById('pName').innerText=uname;
   document.getElementById('pId').innerText='Telegram ID: '+uid;
@@ -243,7 +259,7 @@ function initApp(){
 
 function msg(t){if(window.Telegram&&window.Telegram.WebApp)window.Telegram.WebApp.showAlert(t);else alert(t);}
 function openG(g){if(g.url)window.location.href=g.url;else msg(g.n+' tez orada ulanadi!');}
-function drawG(f='all'){const b=document.getElementById('gBox');b.innerHTML='';(f==='all'?games:games.filter(x=>x.c===f)).forEach(g=>{b.innerHTML+=`<div class="g-card" onclick='openG(${JSON.stringify(g)})'><img src="${g.i}"><div class="g-ft"><span>${g.n}</span><span>➔</span></div></div>`;});}
+function drawG(f='all'){const b=document.getElementById('gBox');b.innerHTML='';(f==='all'?games:games.filter(x=>x.c===f)).forEach(g=>{const fb=g.alt?`onerror="this.onerror=null;this.src='${g.alt}'"`:'';b.innerHTML+=`<div class="g-card" onclick='openG(${JSON.stringify(g)})'><img src="${g.i}" ${fb}><div class="g-ft"><span>${g.n}</span><span>➔</span></div></div>`;});}
 
 function drawS(){
   const b=document.getElementById('sBox');b.innerHTML='';
@@ -264,41 +280,45 @@ function openCase(type,cost){
   if(!isAdm&&st.coins<cost){msg('Sandiq ochish uchun tanga yetarli emas!');return;}
   if(!isAdm)st.coins-=cost;
   if(type==='vip'){
-    const vSkins=skins.filter(x=>x.v);
-    const win=vSkins[Math.floor(Math.random()*vSkins.length)];
+    const vSkins=skins.filter(x=>x.v);const win=vSkins[Math.floor(Math.random()*vSkins.length)];
     if(!st.owned.includes(win.id))st.owned.push(win.id);
     updC();drawS();msg(`🎉 VIP SANDIQDAN YUTUQ: ${win.n} (${win.g})!`);
+  }else if(Math.random()<0.45){
+    const nSkins=skins.filter(x=>!x.v&&x.p>0);const win=nSkins[Math.floor(Math.random()*nSkins.length)];
+    if(!st.owned.includes(win.id))st.owned.push(win.id);
+    updC();drawS();msg(`🎉 SANDIQDAN SKIN TUSHDI: ${win.n} (${win.g})!`);
   }else{
     const winCoins=type==='basic'?(Math.floor(Math.random()*3500)+500):(Math.floor(Math.random()*12000)+3000);
     st.coins+=winCoins;updC();msg(`🎉 SANDIQDAN YUTUQ: +${winCoins.toLocaleString()} tanga!`);
   }
 }
 
-function selPlan(n,uzs,stars){
+function selPlan(idx,n,uzs,stars){
   curPlan={n,uzs,stars};
-  document.getElementById('payBox').style.display='block';
+  [1,2,3].forEach(i=>document.getElementById('pl'+i).classList.toggle('sel',i===idx));
   document.getElementById('cardInfo').style.display='none';
-  document.getElementById('planTitle').innerText=`Tarif: ${n} — ${uzs} (${stars})`;
 }
 function payCard(type){
   const box=document.getElementById('cardInfo');box.style.display='block';
-  box.innerHTML=`<b>${type} karta raqami:</b><br><span style="color:#38bdf8;font-size:13px;font-weight:800">${CARDS[type]}</span><br>To'lov summasi: <b style="color:var(--gold)">${curPlan.uzs}</b><br><button class="btn grn" style="width:100%;margin-top:7px" onclick="sendReceipt('${type}')">✅ TO'LOV QILDIM (CHEK YUBORISH)</button>`;
+  box.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center"><b>${type} karta:</b><button class="btn" style="padding:4px 8px;font-size:10px" onclick="cpCard('${CARDS[type]}')">📋 Nusxalash</button></div><div style="color:#38bdf8;font-size:14px;font-weight:900;margin:4px 0">${CARDS[type]}</div><div>Summa: <b style="color:var(--gold)">${curPlan.uzs}</b></div><button class="btn grn" style="width:100%;margin-top:8px" onclick="sendReceipt('${type}')">✅ TO'LOV QILDIM (CHEK YUBORISH)</button>`;
 }
+function cpCard(c){navigator.clipboard?.writeText(c);msg('✅ Karta raqami nusxalandi: '+c);}
 function sendReceipt(type){
   const txt=encodeURIComponent(`Assalomu alaykum! Silver Gaming VIP uchun to'lov qildim.\nTarif: ${curPlan.n}\nUsul: ${type}\nSumma: ${curPlan.uzs}\nID: ${uid}`);
   window.open('https://t.me'+'/Silver_GamingBot?text='+txt,'_blank');
 }
-function payStars(){msg(`⭐ Telegram Stars (${curPlan.stars}) orqali avtomatik to'lov tez orada ulanadi. Hozircha HUMO, UZUM yoki VISA orqali xarid qiling!`);}
+function payStars(){msg(`⭐ Telegram Stars (${curPlan.stars}) orqali avtomatik to'lov tez orada ulanadi.`);}
 
-function claimDaily(){if(dailyDone){msg('Bugungi bonus olingan!');return;}dailyDone=true;st.coins+=500;updC();document.getElementById('dailyBtn').innerText='✓ OLINGAN';msg('🎁 Kunlik bonus: +500 tanga qo\'shildi!');}
-function copyRef(){navigator.clipboard?.writeText(document.getElementById('refUrl').innerText);msg('Taklif havolasi nusxalandi! Har bir do\'st uchun +1,000 tanga.');}
-function addC(){st.coins+=1000000;updC();msg('+1,000,000 tanga qo\'shildi!');}
 function addNewSkin(){
   const n=document.getElementById('nsName').value,g=document.getElementById('nsGame').value,ico=document.getElementById('nsImg').value||'🎁',p=Number(document.getElementById('nsPrice').value)||1000,v=document.getElementById('nsVip').value==='1';
   if(!n||!g){msg('Skin nomi va o\'yin nomini kiriting!');return;}
   const id='custom_'+Date.now();
   skins.push({id,n,g,ico,v,p});st.owned.push(id);drawS();msg(`✅ "${n}" do'kon va sandiqlarga qo'shildi!`);
 }
+
+function claimDaily(){if(dailyDone){msg('Bugungi bonus olingan!');return;}dailyDone=true;st.coins+=500;updC();document.getElementById('dailyBtn').innerText='✓ OLINGAN';msg('🎁 Kunlik bonus: +500 tanga qo\'shildi!');}
+function copyRef(){navigator.clipboard?.writeText(document.getElementById('refUrl').innerText);msg('Taklif havolasi nusxalandi!');}
+function addC(){st.coins+=1000000;updC();msg('+1,000,000 tanga qo\'shildi!');}
 function flt(c,el){document.querySelectorAll('.f-btn').forEach(x=>x.classList.remove('act'));el.classList.add('act');drawG(c);}
 function go(p,el){document.querySelectorAll('.pg').forEach(x=>x.classList.remove('act'));document.getElementById('p-'+p).classList.add('act');if(el){document.querySelectorAll('.n-it').forEach(x=>x.classList.remove('act'));el.classList.add('act');}if(p==='store')drawS();}
 function openVip(){document.getElementById('vMod').classList.add('open');}
