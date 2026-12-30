@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>So'z O'yini Royal - Silver Gaming</title>
+<script>
+const s1=document.createElement('script');s1.src='https://telegram.org'+'/js/telegram-web-app.js';document.head.appendChild(s1);
+</script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,sans-serif;-webkit-tap-highlight-color:transparent}
+body{background:radial-gradient(circle at top,#1c2841 0%,#090d16 55%,#030508 100%);color:#fff;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:12px;overflow-x:hidden}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:1}
+.top{width:100%;display:flex;justify-content:space-between;align-items:center;z-index:2}
+.c-btn{width:40px;height:40px;border-radius:50%;background:linear-gradient(145deg,#2a2f3a,#0c0e12);border:1.5px solid #9ca3af;color:#fff;display:flex;align-items:center;justify-content:center;font-size:16px;text-decoration:none;box-shadow:0 4px 12px rgba(0,0,0,.7);cursor:pointer}
+.menu-wrap{width:100%;max-width:320px;display:flex;flex-direction:column;align-items:center;gap:12px;z-index:2}
+.cap-btn{width:100%;padding:12px 20px;border-radius:30px;background:linear-gradient(180deg,#374151 0%,#111827 50%,#030712 100%);border:1.5px solid #d1d5db;color:#fff;display:flex;justify-content:space-between;align-items:center;font-size:15px;font-weight:700;box-shadow:0 6px 18px rgba(0,0,0,.8),inset 0 1px 1px rgba(255,255,255,.4);cursor:pointer}
+.cap-btn:active{transform:scale(.97)}
+.cap-btn.gold{border-color:#fbbf24}
+.game-area{display:none;flex-direction:column;align-items:center;width:100%;gap:8px;z-index:2}
+.vs-bar{width:100%;max-width:332px;display:flex;justify-content:space-between;align-items:center;background:rgba(17,24,39,.88);padding:7px 14px;border-radius:16px;border:1px solid #6b7280;font-size:12px;font-weight:800}
+.status{font-size:12px;font-weight:800;color:#f3f4f6;background:linear-gradient(180deg,#374151,#111827);padding:6px 16px;border-radius:16px;border:1px solid #9ca3af}
+.w-grid{display:grid;grid-template-rows:repeat(6,1fr);gap:5px;padding:8px;background:rgba(17,24,39,.85);border-radius:16px;border:1.5px solid #9ca3af}
+.w-row{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
+.tile{width:44px;height:44px;border-radius:10px;border:1.5px solid #4b5563;background:#030712;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:900;text-transform:uppercase}
+.tile.ok{background:linear-gradient(135deg,#059669,#10b981);border-color:#6ee7b7}
+.tile.in{background:linear-gradient(135deg,#d97706,#fbbf24);border-color:#fde047;color:#000}
+.tile.no{background:#1f2937;border-color:#374151;color:#6b7280}
+.kb{display:flex;flex-direction:column;gap:4px;width:100%;max-width:340px}
+.kb-r{display:flex;justify-content:center;gap:3px}
+.key{padding:9px 0;flex:1;max-width:31px;border-radius:8px;border:1px solid #6b7280;background:linear-gradient(180deg,#374151,#111827);color:#fff;font-size:12px;font-weight:800;cursor:pointer}
+.key.wide{max-width:48px;font-size:11px;border-color:#fbbf24}
+.chat-box{width:100%;max-width:332px;background:rgba(17,24,39,.9);border:1px solid #4b5563;border-radius:14px;padding:6px}
+.chat-log{height:34px;overflow-y:auto;font-size:11px;color:#e5e7eb;padding:2px 4px;margin-bottom:4px}
+.stk-row{display:flex;justify-content:space-between;margin-bottom:4px}
+.stk{background:rgba(255,255,255,.08);border:none;border-radius:6px;padding:2px 6px;font-size:14px;cursor:pointer}
+.sms-row{display:flex;gap:5px}
+.sms-inp{flex:1;background:#030712;border:1px solid #4b5563;border-radius:8px;padding:5px 9px;color:#fff;font-size:11px}
+.sms-btn{background:linear-gradient(180deg,#4b5563,#1f2937);border:1px solid #9ca3af;color:#fff;padding:0 11px;border-radius:8px;font-weight:800;font-size:11px;cursor:pointer}
+</style>
+</head>
+<body>
+<canvas id="snow"></canvas>
+<div class="top">
+  <a href="../index.html" class="c-btn">←</a>
+  <div style="font-weight:800;font-size:18px;letter-spacing:1px">SO'Z ROYAL</div>
+  <button class="c-btn" id="sndBtn" onclick="toggleSnd()">🔊</button>
+</div>
+
+<div class="menu-wrap" id="modeBox">
+  <button class="cap-btn" onclick="startBot('easy')"><span>Bot — Oson</span><span style="font-size:20px">🤖</span></button>
+  <button class="cap-btn gold" onclick="startBot('hard')"><span>Bot — Qiyin (Pro)</span><span style="font-size:20px">🧠</span></button>
+  <button class="cap-btn" onclick="findRandom()"><span>Onlayn O'yin (Random)</span><span style="font-size:20px">🌐</span></button>
+  <button class="cap-btn gold" onclick="inviteFriend()"><span>Do'stni Chaqirish (TG)</span><span style="font-size:20px">👥</span></button>
+  <button class="cap-btn" onclick="startSolo()"><span>Yakka Mashq (5 Harf)</span><span style="font-size:20px">📝</span></button>
+</div>
+
+<div class="game-area" id="gameArea">
+  <div class="vs-bar">
+    <span style="color:#e5e7eb" id="p1Name">⚪ Siz (0/6)</span>
+    <span style="color:#9ca3af">VS</span>
+    <span style="color:#fbbf24" id="p2Name">🟡 Raqib (0/6)</span>
+  </div>
+  <div class="status" id="status">5 harfli o'zbekcha so'zni toping!</div>
+  <div class="w-grid" id="grid"></div>
+  <div class="kb" id="kb"></div>
+
+  <div class="chat-box">
+    <div class="chat-log" id="chatLog"><div style="color:#9ca3af">💬 Raqibga stiker yoki SMS yozing...</div></div>
+    <div class="stk-row">
+      <button class="stk" onclick="sendChat('😂')">😂</button>
+      <button class="stk" onclick="sendChat('🔥')">🔥</button>
+      <button class="stk" onclick="sendChat('😎')">😎</button>
+      <button class="stk" onclick="sendChat('👏')">👏</button>
+      <button class="stk" onclick="sendChat('😭')">😭</button>
+      <button class="stk" onclick="sendChat('👑')">👑</button>
+    </div>
+    <div class="sms-row">
+      <input class="sms-inp" id="smsInp" placeholder="Xabar yozing...">
+      <button class="sms-btn" onclick="sendSms()">➤</button>
+    </div>
+  </div>
+
+  <div style="display:flex;gap:8px;width:332px">
+    <button class="cap-btn" style="padding:8px;justify-content:center;font-size:12px" onclick="resetMatch()">🔄 Yangi so'z</button>
+    <button class="cap-btn" style="padding:8px;justify-content:center;font-size:12px" onclick="changeMode()">⚙️ Menyu</button>
+  </div>
+</div>
+
+<div style="font-size:10px;color:#9ca3af;letter-spacing:1px;z-index:2">SILVER GAMING • WORD ROYAL</div>
+<script>
+const DB="https://silver-gaming-850c4-default-rtdb"+".firebaseio.com";
+const WORDS=['KITOB','QALAM','VATAN','BAHOR','YOMGI','SHAMO','OSMON','DARYO','TUPRO','OLTIN','KUMUS','TEMIR','BALIQ','BURGUT','SHERI','YULDU','OYDIN','QUYOS','DARAX','MEVAL','GILAM','ESHIK','DERAZ','KOCHA','BOZOR','SAVDO','FOYDA','BILIM','ILMFI','USTOZ','TALAB','MAKTAB','SPORT','FUTBO','KURAS','SHAXM','KARTA','DOIRA','NAQSH','BAYRO','GERBI','TINCH','MEHNA','SABIR','SHUKR','OMADLI','BAXTL','DOSTL','OILAV','FARZA'];
+const CLEAN=WORDS.filter(w=>w.length===5);
+let secret='',row=0,col=0,cur=[],gridData=[],mode='easy',myRole='p1',room=null,poll=null,lastChat=0,snd=true,done=false,botStep=0,botTimer=null,myName="O'yinchi";
+const actx=new(window.AudioContext||window.webkitAudioContext)();
+
+const sc=document.getElementById('snow'),sctx=sc.getContext('2d');sc.width=innerWidth;sc.height=innerHeight;
+let fl=Array.from({length:45},()=>({x:Math.random()*sc.width,y:Math.random()*sc.height,r:Math.random()*2+1,v:Math.random()*1.1+.4}));
+(function snow(){sctx.clearRect(0,0,sc.width,sc.height);sctx.fillStyle='rgba(255,255,255,.65)';fl.forEach(f=>{sctx.beginPath();sctx.arc(f.x,f.y,f.r,0,6.28);sctx.fill();f.y+=f.v;if(f.y>sc.height)f.y=0;});requestAnimationFrame(snow);})();
+
+window.onload=()=>{
+  const tg=window.Telegram&&window.Telegram.WebApp;
+  if(tg){tg.expand();if(tg.initDataUnsafe?.user)myName=tg.initDataUnsafe.user.first_name;}
+  buildKb();
+  const p=new URLSearchParams(location.search);
+  const inv=p.get('room')||(tg?.initDataUnsafe?.start_param?.startsWith('sz_')?tg.initDataUnsafe.start_param.slice(3):null);
+  if(inv)joinRoom(inv);
+};
+
+function beep(f,d=.09){
+  if(!snd)return;
+  if(actx.state==='suspended')actx.resume();
+  const o=actx.createOscillator(),g=actx.createGain();
+  o.frequency.value=f;g.gain.setValueAtTime(.14,actx.currentTime);
+  g.gain.exponentialRampToValueAtTime(.001,actx.currentTime+d);
+  o.connect(g);g.connect(actx.destination);o.start();o.stop(actx.currentTime+d);
+}
+function toggleSnd(){snd=!snd;document.getElementById('sndBtn').innerText=snd?'🔊':'🔇';}
+
+function buildKb(){
+  const rows=['QWERTYUIOP','ASDFGHJKL','ZXCVBNM'];
+  const kb=document.getElementById('kb');kb.innerHTML='';
+  rows.forEach((r,idx)=>{
+    const d=document.createElement('div');d.className='kb-r';
+    if(idx===2){const b=document.createElement('button');b.className='key wide';b.innerText='OK';b.onclick=submitWord;d.appendChild(b);}
+    r.split('').forEach(ch=>{const b=document.createElement('button');b.className='key';b.innerText=ch;b.onclick=()=>press(ch);d.appendChild(b);});
+    if(idx===2){const b=document.createElement('button');b.className='key wide';b.innerText='⌫';b.onclick=delChar;d.appendChild(b);}
+    kb.appendChild(d);
+  });
+}
+
+function showArena(p2){
+  document.getElementById('modeBox').style.display='none';
+  document.getElementById('gameArea').style.display='flex';
+  document.getElementById('p1Name').innerText='⚪ '+myName+' (0/6)';
+  document.getElementById('p2Name').innerText='🟡 '+p2+' (0/6)';
+}
+
+function startBot(m){mode=m;myRole='p1';room=null;clearInterval(poll);showArena(m==='hard'?'Pro Bot':'Bot');resetMatch();}
+function startSolo(){mode='solo';myRole='p1';room=null;clearInterval(poll);showArena('Yakka');resetMatch();}
+
+async function findRandom(){
+  mode='online';beep(440);
+  const r=await fetch(DB+'/sz_queue.json').then(x=>x.json()).catch(()=>null);
+  if(r&&r.room&&Date.now()-r.t<25000){await fetch(DB+'/sz_queue.json',{method:'DELETE'});joinRoom(r.room);}
+  else{const id='r'+Math.floor(10000+Math.random()*89999);await fetch(DB+'/sz_queue.json',{method:'PUT',body:JSON.stringify({room:id,t:Date.now()})});createRoom(id,'Raqib kutilmoqda...');}
+}
+
+function inviteFriend(){
+  const id='f'+Math.floor(10000+Math.random()*89999);
+  createRoom(id,'Do\'st kutilmoqda...');
+  const tg=window.Telegram&&window.Telegram.WebApp;
+  if(tg&&tg.switchInlineQuery)tg.switchInlineQuery('sz_'+id,['users']);
+  else alert('Taklif havolasi: https://t.me'+'/Silver_GamingBot?startapp=sz_'+id);
+}
+
+async function createRoom(id,wt){
+  mode='online';room=id;myRole='p1';
+  const w=CLEAN[Math.floor(Math.random()*CLEAN.length)];
+  await fetch(`${DB}/sz_rooms/${id}.json`,{method:'PUT',body:JSON.stringify({w,s1:0,s2:0,win:'',p1:myName,p2:'',c:null})});
+  secret=w;initGrid();showArena(wt);document.getElementById('status').innerText='⏳ '+wt;startPoll();
+}
+
+async function joinRoom(id){
+  mode='online';room=id;myRole='p2';
+  const d=await fetch(`${DB}/sz_rooms/${id}.json`).then(x=>x.json());
+  if(!d)return;
+  secret=d.w;initGrid();
+  await fetch(`${DB}/sz_rooms/${id}/p2.json`,{method:'PUT',body:JSON.stringify(myName)});
+  showArena(d.p1||'Raqib');startPoll();
+}
+
+function startPoll(){
+  clearInterval(poll);
+  poll=setInterval(async()=>{
+    if(!room)return;
+    const d=await fetch(`${DB}/sz_rooms/${room}.json`).then(x=>x.json()).catch(()=>null);
+    if(!d)return;
+    if(d.c&&d.c.id!==lastChat){lastChat=d.c.id;addLog(d.c.u,d.c.m);beep(620);}
+    const oppN=myRole==='p1'?(d.p2||'Raqib'):(d.p1||'Raqib');
+    const oppS=myRole==='p1'?d.s2:d.s1;
+    document.getElementById('p2Name').innerText=`🟡 ${oppN} (${oppS}/6)`;
+    if(d.win&&!done){done=true;document.getElementById('status').innerText=d.win===myName?`🎉 G'ALABA! So'z: ${secret} +350 🪙`:`😔 ${d.win} birinchi topdi! So'z: ${secret}`;}
+  },1000);
+}
+
+function changeMode(){clearInterval(poll);clearInterval(botTimer);room=null;document.getElementById('gameArea').style.display='none';document.getElementById('modeBox').style.display='flex';}
+
+function initGrid(){
+  row=0;col=0;cur=[];done=false;botStep=0;clearInterval(botTimer);
+  gridData=Array.from({length:6},()=>Array.from({length:5},()=>({ch:'',st:''})));
+  drawGrid();
+}
+
+function resetMatch(){
+  secret=CLEAN[Math.floor(Math.random()*CLEAN.length)];
+  initGrid();document.getElementById('status').innerText='5 harfli o\'zbekcha so\'zni toping!';
+  document.getElementById('p1Name').innerText=`⚪ ${myName} (0/6)`;
+  if(mode==='easy'||mode==='hard'){
+    botTimer=setInterval(()=>{
+      if(done)return;
+      botStep++;document.getElementById('p2Name').innerText=`🟡 ${mode==='hard'?'Pro Bot':'Bot'} (${botStep}/6)`;
+      if(botStep>=(mode==='hard'?4:6)){done=true;clearInterval(botTimer);document.getElementById('status').innerText=`🤖 Bot topdi! Yashirin so'z: ${secret}`;}
+    },mode==='hard'?6500:11000);
+  }
+}
+
+function drawGrid(){
+  const g=document.getElementById('grid');g.innerHTML='';
+  gridData.forEach((r,ri)=>{
+    const rd=document.createElement('div');rd.className='w-row';
+    r.forEach((c,ci)=>{
+      const t=document.createElement('div');
+      t.className='tile '+(c.st||'');
+      t.innerText=ri===row?(cur[ci]||''):c.ch;
+      rd.appendChild(t);
+    });
+    g.appendChild(rd);
+  });
+}
+
+function press(ch){if(done||cur.length>=5)return;cur.push(ch);beep(450);drawGrid();}
+function delChar(){if(done||!cur.length)return;cur.pop();beep(320);drawGrid();}
+
+async function submitWord(){
+  if(done||cur.length<5){document.getElementById('status').innerText='⚠️ 5 ta harf kiriting!';return;}
+  const guess=cur.join('');
+  for(let i=0;i<5;i++){
+    let st=guess[i]===secret[i]?'ok':secret.includes(guess[i])?'in':'no';
+    gridData[row][i]={ch:guess[i],st};
+  }
+  row++;cur=[];drawGrid();beep(580);
+  document.getElementById('p1Name').innerText=`⚪ ${myName} (${row}/6)`;
+  if(mode==='online'&&room){
+    const patch=myRole==='p1'?{s1:row}:{s2:row};
+    if(guess===secret)patch.win=myName;
+    await fetch(`${DB}/sz_rooms/${room}.json`,{method:'PATCH',body:JSON.stringify(patch)});
+  }
+  if(guess===secret){
+    done=true;clearInterval(botTimer);
+    document.getElementById('status').innerText=`🎉 TOPDINGIZ! So'z: ${secret} +${mode==='online'?350:200} 🪙`;
+  }else if(row>=6){
+    done=true;clearInterval(botTimer);
+    document.getElementById('status').innerText=`😔 Urinish tugadi! So'z: ${secret}`;
+  }
+}
+
+function sendSms(){const i=document.getElementById('smsInp');if(i.value.trim()){sendChat(i.value.trim());i.value='';}}
+async function sendChat(m){addLog(myName,m);beep(680);if(mode==='online'&&room)await fetch(`${DB}/sz_rooms/${room}/c.json`,{method:'PUT',body:JSON.stringify({id:Date.now(),u:myName,m})});}
+function addLog(u,m){const l=document.getElementById('chatLog');l.innerHTML+=`<div><b style="color:#fbbf24">${u}:</b> ${m}</div>`;l.scrollTop=l.scrollHeight;}
+</script>
+</body>
+</html>
