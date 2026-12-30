@@ -12,8 +12,9 @@ const s1=document.createElement('script');s1.src='https://telegram.org'+'/js/tel
 body{background:radial-gradient(circle at top,#1c2841 0%,#090d16 55%,#030508 100%);color:#fff;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:12px;overflow:hidden}
 #snow{position:fixed;inset:0;pointer-events:none;z-index:1}
 .top{width:100%;display:flex;justify-content:space-between;align-items:center;z-index:2}
-.c-btn{width:42px;height:42px;border-radius:50%;background:linear-gradient(145deg,#2a2f3a,#0c0e12);border:1.5px solid #9ca3af;color:#fff;display:flex;align-items:center;justify-content:center;font-size:17px;text-decoration:none;box-shadow:0 4px 12px rgba(0,0,0,.7);cursor:pointer}
-.lvl-pill{background:linear-gradient(180deg,#374151,#111827);border:1.5px solid #fbbf24;padding:7px 20px;border-radius:22px;font-size:15px;font-weight:900;color:#fde047;letter-spacing:1px;box-shadow:0 4px 15px rgba(251,191,36,.25)}
+.c-btn{width:42px;height:42px;border-radius:50%;background:linear-gradient(145deg,#2a2f3a,#0c0e12);border:1.5px solid #9ca3af;color:#fff;display:flex;align-items:center;justify-content:center;font-size:17px;text-decoration:none;box-shadow:0 4px 12px rgba(0,0,0,.7);cursor:pointer;position:relative}
+.bk-cnt{position:absolute;top:-4px;right:-4px;background:#fbbf24;color:#000;font-size:10px;font-weight:900;padding:1px 5px;border-radius:10px}
+.lvl-pill{background:linear-gradient(180deg,#374151,#111827);border:1.5px solid #fbbf24;padding:7px 18px;border-radius:22px;font-size:15px;font-weight:900;color:#fde047;letter-spacing:1px}
 .cw-box{background:rgba(17,24,39,.88);border:1.5px solid #9ca3af;border-radius:20px;padding:10px;display:flex;align-items:center;justify-content:center;z-index:2;box-shadow:0 12px 30px rgba(0,0,0,.65)}
 .cw-grid{display:grid;gap:4px}
 .cw-cell{width:34px;height:34px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:900}
@@ -21,20 +22,23 @@ body{background:radial-gradient(circle at top,#1c2841 0%,#090d16 55%,#030508 100
 .cw-cell.slot{background:#030712;border:1.5px solid #4b5563;color:transparent;transition:.25s}
 .cw-cell.hint{background:rgba(251,191,36,.16);border:1.5px solid #fbbf24;color:#fde047}
 .cw-cell.open{background:linear-gradient(135deg,#059669,#10b981);border-color:#6ee7b7;color:#fff;transform:scale(1.04)}
-.cur-word{height:32px;padding:4px 20px;border-radius:16px;background:rgba(251,191,36,.18);border:1.5px solid #fbbf24;color:#fde047;font-size:17px;font-weight:900;letter-spacing:4px;display:flex;align-items:center;justify-content:center;min-width:110px;z-index:2}
+.cur-word{height:32px;padding:4px 18px;border-radius:16px;background:rgba(251,191,36,.18);border:1.5px solid #fbbf24;color:#fde047;font-size:16px;font-weight:900;letter-spacing:3px;display:flex;align-items:center;justify-content:center;min-width:110px;z-index:2}
 .mid-row{display:flex;align-items:center;justify-content:space-between;width:100%;max-width:330px;z-index:2}
 .wheel-wrap{position:relative;width:210px;height:210px;border-radius:50%;background:radial-gradient(circle,#1f2937,#090d16);border:2.5px solid #d1d5db;box-shadow:0 12px 30px rgba(0,0,0,.85),inset 0 0 18px rgba(255,255,255,.12);touch-action:none}
 #lineCv{position:absolute;inset:0;pointer-events:none}
 .l-btn{position:absolute;width:48px;height:48px;margin:-24px 0 0 -24px;border-radius:50%;background:linear-gradient(180deg,#ffffff,#cbd5e1);border:2px solid #fff;color:#0f172a;font-size:21px;font-weight:900;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 10px rgba(0,0,0,.6);transition:.1s}
 .l-btn.act{background:linear-gradient(135deg,#f59e0b,#fbbf24);color:#000;transform:scale(1.16);border-color:#fef08a}
 .win-bar{display:none;flex-direction:column;align-items:center;gap:8px;z-index:2}
-.next-btn{padding:12px 28px;border-radius:26px;background:linear-gradient(90deg,#f59e0b,#fbbf24);border:none;color:#000;font-size:15px;font-weight:900;box-shadow:0 6px 20px rgba(251,191,36,.4);cursor:pointer}
+.next-btn{padding:12px 28px;border-radius:26px;background:linear-gradient(90deg,#f59e0b,#fbbf24);border:none;color:#000;font-size:15px;font-weight:900;cursor:pointer}
 </style>
 </head>
 <body>
 <canvas id="snow"></canvas>
 <div class="top">
-  <a href="../index.html" class="c-btn">←</a>
+  <div style="display:flex;gap:8px">
+    <a href="../index.html" class="c-btn">←</a>
+    <button class="c-btn" onclick="openBook()">📖<span class="bk-cnt" id="bkCnt">0</span></button>
+  </div>
   <div class="lvl-pill" id="lvlTxt">LEVEL 1</div>
   <button class="c-btn" id="sndBtn" onclick="toggleSnd()">🔊</button>
 </div>
@@ -49,55 +53,67 @@ body{background:radial-gradient(circle at top,#1c2841 0%,#090d16 55%,#030508 100
 </div>
 
 <div class="mid-row" id="ctrlRow">
-  <button class="c-btn" onclick="shuffleWheel()" title="Aralashtirish">🔀</button>
+  <button class="c-btn" onclick="shuffleWheel()">🔀</button>
   <div class="wheel-wrap" id="wheel">
     <canvas id="lineCv" width="210" height="210"></canvas>
   </div>
-  <button class="c-btn" style="border-color:#fbbf24" onclick="hintChar()" title="Harf ochish">💡</button>
+  <button class="c-btn" style="border-color:#fbbf24" onclick="hintChar()">💡</button>
+</div>
+
+<div id="bookMod" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:99;align-items:center;justify-content:center;padding:16px">
+  <div style="width:100%;max-width:320px;background:#111827;border:1.5px solid #fbbf24;border-radius:20px;padding:18px;text-align:center">
+    <h3 style="color:#fde047;font-size:16px">📖 TOPILGAN BONUS SO'ZLAR</h3>
+    <p style="font-size:11px;color:#9ca3af;margin:4px 0 10px">Har bir qo'shimcha so'z uchun +25 🪙</p>
+    <div id="bookList" style="min-height:60px;background:#030712;border-radius:12px;padding:10px;font-size:13px;font-weight:800;color:#6ee7b7">Hali bonus so'z topilmadi</div>
+    <button class="next-btn" style="margin-top:12px;padding:9px 22px;font-size:13px" onclick="document.getElementById('bookMod').style.display='none'">YOPISH</button>
+  </div>
 </div>
 
 <div style="font-size:10px;color:#9ca3af;letter-spacing:1px;z-index:2">SILVER GAMING • SO'Z TOP</div>
 <script>
 const LEVELS=[
-  {l:['N','O','N'],rows:3,cols:3,w:[{t:'NON',r:0,c:0,d:'H'},{t:'ON',r:1,c:1,d:'V'}],h:['0_0','2_1']},
+  {l:['N','O','N'],rows:3,cols:3,w:[{t:'NON',r:0,c:0,d:'H'},{t:'ON',r:0,c:1,d:'V'}],h:['0_0','1_1']},
   {l:['Q','O','R'],rows:3,cols:3,w:[{t:'QOR',r:0,c:0,d:'H'},{t:'OR',r:0,c:1,d:'V'}],h:['0_0','1_1']},
   {l:['K','U','N'],rows:3,cols:3,w:[{t:'KUN',r:0,c:0,d:'V'},{t:'UN',r:1,c:0,d:'H'}],h:['0_0','1_1']},
-  {l:['Q','A','R','I'],rows:4,cols:4,w:[{t:'QARI',r:0,c:0,d:'H'},{t:'QIR',r:0,c:0,d:'V'},{t:'ARI',r:0,c:1,d:'V'},{t:'ARIQ',r:3,c:0,d:'H'}],h:['0_0','1_1','3_3']},
+  {l:['Q','A','R','I'],rows:4,cols:4,w:[{t:'QARI',r:0,c:0,d:'H'},{t:'QIR',r:0,c:0,d:'V'},{t:'ARIQ',r:3,c:0,d:'H'}],h:['0_0','0_3','3_2']},
   {l:['O','L','M','A'],rows:4,cols:4,w:[{t:'OLMA',r:0,c:0,d:'H'},{t:'OLA',r:0,c:0,d:'V'},{t:'MOL',r:0,c:2,d:'V'},{t:'LOM',r:2,c:1,d:'H'}],h:['0_0','1_2','2_1']},
-  {l:['K','O','Z','A'],rows:4,cols:4,w:[{t:'KOZA',r:0,c:0,d:'H'},{t:'KOZ',r:0,c:0,d:'V'},{t:'OZA',r:0,c:1,d:'V'}],h:['0_0','1_1']},
-  {l:['B','A','H','O','R'],rows:5,cols:5,w:[{t:'BAHOR',r:0,c:0,d:'H'},{t:'BAHO',r:0,c:0,d:'V'},{t:'BOR',r:2,c:0,d:'H'},{t:'HAR',r:0,c:2,d:'V'}],h:['0_0','0_4','2_2']},
-  {l:['K','I','T','O','B'],rows:5,cols:5,w:[{t:'KITOB',r:0,c:0,d:'H'},{t:'TOK',r:0,c:2,d:'V'},{t:'BOT',r:0,c:4,d:'V'},{t:'BIT',r:2,c:1,d:'H'}],h:['0_0','0_4','2_1']},
-  {l:['Q','A','L','A','M'],rows:5,cols:5,w:[{t:'QALAM',r:0,c:0,d:'H'},{t:'QALA',r:0,c:0,d:'V'},{t:'ALAM',r:1,c:0,d:'H'},{t:'MAL',r:0,c:4,d:'V'}],h:['0_0','1_3','2_4']},
-  {l:['V','A','T','A','N'],rows:5,cols:5,w:[{t:'VATAN',r:0,c:0,d:'H'},{t:'VAT',r:0,c:0,d:'V'},{t:'TAN',r:0,c:2,d:'V'},{t:'ANA',r:2,c:1,d:'H'}],h:['0_0','0_4','2_1']},
-  {l:['O','L','T','I','N'],rows:5,cols:5,w:[{t:'OLTIN',r:0,c:0,d:'H'},{t:'OLTI',r:0,c:0,d:'V'},{t:'TIL',r:0,c:2,d:'V'},{t:'TON',r:2,c:0,d:'H'}],h:['0_0','0_4','2_2']}
+  {l:['K','O','Z','A'],rows:4,cols:4,w:[{t:'KOZA',r:0,c:0,d:'H'},{t:'KOZ',r:0,c:0,d:'V'},{t:'OZA',r:1,c:1,d:'H'}],h:['0_0','0_3','1_2']},
+  {l:['B','A','H','O','R'],rows:5,cols:5,w:[{t:'BAHOR',r:0,c:0,d:'H'},{t:'BAHO',r:0,c:0,d:'V'},{t:'BOR',r:3,c:0,d:'H'},{t:'HAR',r:0,c:2,d:'V'}],h:['0_0','0_4','3_2']},
+  {l:['K','I','T','O','B'],rows:5,cols:5,w:[{t:'KITOB',r:0,c:0,d:'H'},{t:'TOK',r:0,c:2,d:'V'},{t:'BOT',r:0,c:4,d:'V'},{t:'BIT',r:2,c:2,d:'H'}],h:['0_0','0_4','2_3']},
+  {l:['Q','A','L','A','M'],rows:5,cols:5,w:[{t:'QALAM',r:0,c:0,d:'H'},{t:'QALA',r:0,c:0,d:'V'},{t:'ALAM',r:2,c:0,d:'H'},{t:'MAL',r:0,c:4,d:'V'}],h:['0_0','2_3','1_4']},
+  {l:['V','A','T','A','N'],rows:5,cols:5,w:[{t:'VATAN',r:0,c:0,d:'H'},{t:'VAT',r:0,c:0,d:'V'},{t:'TAN',r:0,c:2,d:'V'},{t:'ANA',r:2,c:2,d:'H'}],h:['0_0','0_4','2_3']},
+  {l:['O','L','T','I','N'],rows:5,cols:5,w:[{t:'OLTIN',r:0,c:0,d:'H'},{t:'OLTI',r:0,c:0,d:'V'},{t:'TIL',r:0,c:2,d:'V'},{t:'TON',r:3,c:0,d:'H'}],h:['0_0','0_4','3_2']}
 ];
 
-let lvl=Number(localStorage.getItem('sg_sz_lvl')||0),found=[],hints={},nodes=[],sel=[],drag=false,snd=true;
+const EXTRA=['ARI','QAR','IRAQ','OLAM','AMAL','KAZ','ZAK','OAZ','BAR','HOR','OH','TOB','BOK','OT','IT','QAL','MAL','LAQ','TAV','VAN','OLT','LIT','NOT','LOT','ON','OR','UN','OY','YIL','KUN','TUN','SU','NON','QOR'];
+
+let lvl=Number(localStorage.getItem('sg_sz_lvl')||0),found=[],bonus=[],hints={},nodes=[],sel=[],drag=false,snd=true;
 const actx=new(window.AudioContext||window.webkitAudioContext)();
 
 const sc=document.getElementById('snow'),sctx=sc.getContext('2d');sc.width=innerWidth;sc.height=innerHeight;
 let fl=Array.from({length:45},()=>({x:Math.random()*sc.width,y:Math.random()*sc.height,r:Math.random()*2+1,v:Math.random()*1.1+.4}));
 (function snow(){sctx.clearRect(0,0,sc.width,sc.height);sctx.fillStyle='rgba(255,255,255,.65)';fl.forEach(f=>{sctx.beginPath();sctx.arc(f.x,f.y,f.r,0,6.28);sctx.fill();f.y+=f.v;if(f.y>sc.height)f.y=0;});requestAnimationFrame(snow);})();
 
-window.onload=()=>{
-  const tg=window.Telegram&&window.Telegram.WebApp;if(tg)tg.expand();
-  loadLvl();
-};
+window.onload=()=>{const tg=window.Telegram&&window.Telegram.WebApp;if(tg)tg.expand();loadLvl();};
 
 function tone(f,d=.15,v=.1){
-  if(!snd)return;
-  if(actx.state==='suspended')actx.resume();
-  const o=actx.createOscillator(),g=actx.createGain();
-  o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(v,actx.currentTime);
-  g.gain.exponentialRampToValueAtTime(.0001,actx.currentTime+d);
+  if(!snd)return;if(actx.state==='suspended')actx.resume();
+  const o=actx.createOscillator(),g=actx.createGain();o.type='sine';o.frequency.value=f;
+  g.gain.setValueAtTime(v,actx.currentTime);g.gain.exponentialRampToValueAtTime(.0001,actx.currentTime+d);
   o.connect(g);g.connect(actx.destination);o.start();o.stop(actx.currentTime+d);
 }
 function toggleSnd(){snd=!snd;document.getElementById('sndBtn').innerText=snd?'🔊':'🔇';}
 
+function openBook(){
+  document.getElementById('bookList').innerText=bonus.length?bonus.join(', '):'Hali bonus so\'z topilmadi';
+  document.getElementById('bookMod').style.display='flex';
+}
+
 function loadLvl(){
   if(lvl>=LEVELS.length)lvl=0;
-  const cur=LEVELS[lvl];found=[];hints={};
+  const cur=LEVELS[lvl];found=[];bonus=[];hints={};
   cur.h.forEach(k=>hints[k]=true);
+  document.getElementById('bkCnt').innerText='0';
   document.getElementById('lvlTxt').innerText='LEVEL '+(lvl+1);
   document.getElementById('winBar').style.display='none';
   document.getElementById('ctrlRow').style.display='flex';
@@ -146,10 +162,7 @@ function buildWheel(letters){
   });
 }
 
-function shuffleWheel(){
-  const arr=[...LEVELS[lvl].l].sort(()=>Math.random()-.5);
-  buildWheel(arr);tone(500,.1,.08);
-}
+function shuffleWheel(){buildWheel([...LEVELS[lvl].l].sort(()=>Math.random()-.5));tone(500,.1,.08);}
 
 function hintChar(){
   const cur=LEVELS[lvl];
@@ -165,11 +178,7 @@ function hintChar(){
 const wheelEl=document.getElementById('wheel');
 const cv=document.getElementById('lineCv'),ctx=cv.getContext('2d');
 
-function getPos(e){
-  const r=wheelEl.getBoundingClientRect();
-  const t=e.touches?e.touches[0]:e;
-  return{x:t.clientX-r.left,y:t.clientY-r.top};
-}
+function getPos(e){const r=wheelEl.getBoundingClientRect(),t=e.touches?e.touches[0]:e;return{x:t.clientX-r.left,y:t.clientY-r.top};}
 
 function onMove(e){
   if(!drag)return;e.preventDefault();
@@ -201,8 +210,14 @@ function onEnd(){
       document.getElementById('ctrlRow').style.display='none';
       document.getElementById('winBar').style.display='flex';
     }
+  }else if(found.includes(word)||bonus.includes(word)){
+    document.getElementById('curWord').innerText='⚠️ TOPILGAN!';
+  }else if(EXTRA.includes(word)){
+    bonus.push(word);document.getElementById('bkCnt').innerText=bonus.length;
+    [587,784].forEach((f,i)=>setTimeout(()=>tone(f,.14,.1),i*60));
+    document.getElementById('curWord').innerText=`📖 +1 BONUS (${word})`;
   }else{
-    document.getElementById('curWord').innerText=word?'❌ '+word:"SO'Z YASANG";
+    document.getElementById('curWord').innerText="SO'Z YASANG";
   }
 }
 
