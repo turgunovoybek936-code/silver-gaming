@@ -36,7 +36,6 @@ body{background:var(--bg);color:#fff;min-height:100vh;padding-bottom:88px;overfl
 .s-card{background:var(--card);border-radius:14px;padding:10px;border:1px solid rgba(186,230,253,.25);display:flex;flex-direction:column;gap:5px}
 .s-card.vip{border-color:var(--gold)}
 .s-prev{height:82px;border-radius:10px;position:relative;display:flex;align-items:center;justify-content:center;font-size:36px;background:rgba(255,255,255,.05);overflow:hidden}
-.s-prev img{width:100%;height:100%;object-fit:cover}
 .s-tag{position:absolute;top:5px;right:5px;background:var(--gold);color:#000;font-size:8px;font-weight:900;padding:2px 5px;border-radius:5px}
 .s-game{font-size:9px;color:var(--blue);font-weight:800;text-transform:uppercase}
 .c-card{margin:10px 14px;padding:14px;border-radius:16px;background:rgba(16,32,70,.82);border:1px solid rgba(186,230,253,.3);display:flex;align-items:center;justify-content:space-between;gap:10px}
@@ -217,24 +216,20 @@ let skins=[
 ];
 
 const games=[
-    {n:'101',c:'karta',i:'images/Meta_AI_985661645_1656800792353113_4942519077999695031_n_20261229_185751.webp'},
-
+  {n:'101',c:'karta',i:'images/Meta_AI_985661645_1656800792353113_4942519077999695031_n_20261229_185751.webp'},
   {n:'DURAK',c:'karta',i:'images/DURAK (1).png'},
   {n:'SVARA',c:'karta',i:'images/SVARA.png'},
   {n:'BURA',c:'karta',i:'images/image_10b63b71.jpg'},
   {n:'POKER',c:'karta',i:'images/POKER.png'},
   {n:'SHAHMAT',c:'aqliy',i:'images/SHAHMAT.png'},
-    {n:'SHASHKA',c:'aqliy',i:'images/SHASHKA.png',url:'games/shashka.html'},
-
-    {n:"SO'Z O'YINI",c:'aqliy',i:'images/image_a0c91110.jpg',url:'games/soz_oyini.html'},
-
+  {n:'SHASHKA',c:'aqliy',i:'images/SHASHKA.png',url:'games/shashka.html'},
+  {n:"SO'Z O'YINI",c:'aqliy',i:'images/image_a0c91110.jpg',url:'games/soz_oyini.html'},
   {n:'BILYARD',c:'klassik',i:'images/BILYARD.png'},
   {n:'LUDO',c:'klassik',i:'images/LUDO.png'},
   {n:'DOMINO',c:'klassik',i:'images/DOMINO.png'},
   {n:'XO',c:'klassik',i:'images/XO.png',url:'games/xo.html'},
   {n:'NARDY',c:'klassik',i:'images/image_6083e1a8.jpg'},
-    {n:'MORSKOY BOY',c:'boshqa',i:'images/image_ef061c27.jpg',url:'games/morskoy_boy.html'},
-
+  {n:'MORSKOY BOY',c:'boshqa',i:'images/image_ef061c27.jpg',url:'games/morskoy_boy.html'},
   {n:'MAFIA',c:'boshqa',i:'images/image_98fb783c.jpg'}
 ];
 
@@ -243,6 +238,9 @@ async function initApp(){
   if(tg)tg.expand();
   const sp=tg?.initDataUnsafe?.start_param||'';
   if(sp.startsWith('xo_')){window.location.href='games/xo.html?room='+sp.slice(3);return;}
+  if(sp.startsWith('sh_')){window.location.href='games/shashka.html?room='+sp.slice(3);return;}
+  if(sp.startsWith('mb_')){window.location.href='games/morskoy_boy.html?room='+sp.slice(3);return;}
+  if(sp.startsWith('sz_')){window.location.href='games/soz_oyini.html?room='+sp.slice(3);return;}
   const u=tg&&tg.initDataUnsafe?tg.initDataUnsafe.user:null;
   uid=u?u.id:OWNER_ID;uname=u?u.first_name:"Loyiha Egasi";isAdm=(uid===OWNER_ID);
   const vDb=await fetch(`${DB}/vips/${uid}.json`).then(r=>r.json()).catch(()=>null);
@@ -258,14 +256,12 @@ async function initApp(){
   document.getElementById('pName').innerText=uname;
   document.getElementById('pId').innerText='Telegram ID: '+uid;
   document.getElementById('refUrl').innerText='https://t.me'+'/Silver_GamingBot?start='+uid;
-    drawG();drawS();}
-
-function openG(s){const g=JSON.parse(decodeURIComponent(s));if(g.url)window.location.href=g.url;else msg(g.n+' tez orada ulanadi!');}
-function drawG(f='all'){const b=document.getElementById('gBox');b.innerHTML='';(f==='all'?games:games.filter(x=>x.c===f)).forEach(g=>{const fb=g.alt?`onerror="this.onerror=null;this.src='${g.alt}'"`:'';b.innerHTML+=`<div class="g-card" onclick="openG('${encodeURIComponent(JSON.stringify(g))}')"><img src="${g.i}" ${fb}><div class="g-ft"><span>${g.n}</span><span>➔</span></div></div>`;});}
-
+  drawG();drawS();
+}
 
 function msg(t){if(window.Telegram&&window.Telegram.WebApp)window.Telegram.WebApp.showAlert(t);else alert(t);}
-
+function openG(i){const g=games[i];if(g.url)window.location.href=g.url;else msg(g.n+' tez orada ulanadi!');}
+function drawG(f='all'){const b=document.getElementById('gBox');b.innerHTML='';games.forEach((g,i)=>{if(f==='all'||g.c===f)b.innerHTML+=`<div class="g-card" onclick="openG(${i})"><img src="${g.i}"><div class="g-ft"><span>${g.n}</span><span>➔</span></div></div>`;});}
 
 function drawS(){
   const b=document.getElementById('sBox');b.innerHTML='';
