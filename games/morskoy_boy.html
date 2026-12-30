@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Morskoy Boy Arena - Silver Gaming</title>
+<script>
+const s1=document.createElement('script');s1.src='https://telegram.org'+'/js/telegram-web-app.js';document.head.appendChild(s1);
+</script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,sans-serif;-webkit-tap-highlight-color:transparent}
+body{background:radial-gradient(ellipse at top,#133b6e 0%,#081b38 50%,#030917 100%);color:#fff;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:10px;overflow-x:hidden}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:1}
+.top{width:100%;display:flex;justify-content:space-between;align-items:center;z-index:2}
+.pill{background:rgba(255,255,255,.1);backdrop-filter:blur(12px);border:1px solid rgba(125,211,252,.35);color:#e0f2fe;padding:7px 12px;border-radius:13px;font-weight:700;font-size:12px;text-decoration:none;cursor:pointer}
+.mode-box{width:100%;max-width:350px;background:rgba(10,28,60,.75);backdrop-filter:blur(20px);border:1.5px solid rgba(125,211,252,.3);border-radius:24px;padding:18px;text-align:center;z-index:2}
+.m-card{width:100%;padding:11px 14px;margin-top:8px;border-radius:15px;border:1px solid rgba(125,211,252,.25);background:linear-gradient(145deg,rgba(255,255,255,.1),rgba(255,255,255,.02));color:#fff;cursor:pointer;display:flex;justify-content:space-between;align-items:center;text-align:left}
+.m-card.rnd{border-color:#38bdf8;background:linear-gradient(145deg,rgba(56,189,248,.24),rgba(255,255,255,.03))}
+.m-card.frd{border-color:#34d399;background:linear-gradient(145deg,rgba(16,185,129,.22),rgba(255,255,255,.03))}
+.badge{padding:3px 8px;border-radius:8px;font-size:10px;font-weight:800;background:rgba(56,189,248,.25);color:#bae6fd}
+.game-area{display:none;flex-direction:column;align-items:center;width:100%;gap:7px;z-index:2}
+.status{font-size:12px;font-weight:800;color:#e0f2fe;background:rgba(2,132,199,.3);padding:5px 14px;border-radius:14px;border:1px solid rgba(125,211,252,.4)}
+.sea-wrap{display:flex;flex-direction:column;align-items:center;gap:6px}
+.lbl{font-size:10px;font-weight:800;color:#7dd3fc;letter-spacing:.5px}
+.grid{display:grid;grid-template-columns:repeat(10,1fr);grid-template-rows:repeat(10,1fr);width:265px;height:265px;background:rgba(6,20,46,.9);border:1.5px solid #38bdf8;border-radius:10px;overflow:hidden}
+.grid.my{width:155px;height:155px;border-color:#64748b}
+.c{border:1px solid rgba(56,189,248,.16);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;cursor:pointer}
+.c.ship{background:linear-gradient(135deg,#64748b,#334155);border-color:#94a3b8}
+.c.hit{background:radial-gradient(circle,#ef4444,#991b1b);color:#fff}
+.c.miss{background:rgba(148,163,184,.18);color:#7dd3fc}
+.chat-box{width:100%;max-width:330px;background:rgba(8,22,48,.88);border:1px solid rgba(125,211,252,.25);border-radius:13px;padding:6px}
+.chat-log{height:36px;overflow-y:auto;font-size:11px;color:#e0f2fe;padding:2px 4px;margin-bottom:4px}
+.stk-row{display:flex;justify-content:space-between;margin-bottom:4px}
+.stk{background:rgba(255,255,255,.1);border:none;border-radius:6px;padding:2px 6px;font-size:14px;cursor:pointer}
+.sms-row{display:flex;gap:5px}
+.sms-inp{flex:1;background:#030a1c;border:1px solid rgba(125,211,252,.35);border-radius:8px;padding:5px 9px;color:#fff;font-size:11px}
+.sms-btn{background:#0284c7;border:none;color:#fff;padding:0 11px;border-radius:8px;font-weight:800;font-size:11px;cursor:pointer}
+.btn{padding:8px 12px;border-radius:11px;border:none;background:linear-gradient(135deg,#0284c7,#38bdf8);color:#fff;font-size:11px;font-weight:800;cursor:pointer}
+</style>
+</head>
+<body>
+<canvas id="snow"></canvas>
+<div class="top">
+  <a href="../index.html" class="pill">← Orqaga</a>
+  <div style="font-weight:800;font-size:15px">🚢 MORSKOY BOY</div>
+  <button class="pill" id="sndBtn" onclick="toggleSnd()">🔊</button>
+</div>
+
+<div class="mode-box" id="modeBox">
+  <div style="font-size:38px;margin-bottom:6px">⚓</div>
+  <h2 style="font-size:18px;font-weight:800;margin-bottom:3px">Dengiz Jangi Rejimi</h2>
+  <p style="font-size:11px;color:#bae6fd;margin-bottom:8px">Haqiqiy qoidalar • 10 ta kema • Zanjirli zarba</p>
+
+  <button class="m-card rnd" onclick="findRandom()">
+    <div><div style="font-size:13px;font-weight:800">🌐 Tasodifiy Raqib (Online)</div><div style="font-size:10px;color:#bae6fd">Jonli o'yinchi bilan dengiz jangi</div></div>
+    <span class="badge">+400 🪙</span>
+  </button>
+
+  <button class="m-card frd" onclick="inviteFriend()">
+    <div><div style="font-size:13px;font-weight:800">👥 Do'stni Chaqirish (TG Chat)</div><div style="font-size:10px;color:#bae6fd">Chatdan tanlab 1 vs 1 o'ynash</div></div>
+    <span class="badge">1 vs 1</span>
+  </button>
+
+  <button class="m-card" onclick="startBot('easy')">
+    <div><div style="font-size:13px;font-weight:800">🤖 Kapitan Bot (Oson)</div><div style="font-size:10px;color:#bae6fd">Mashq qilish uchun</div></div>
+    <span class="badge">+150 🪙</span>
+  </button>
+
+  <button class="m-card" style="border-color:#fbbf24" onclick="startBot('hard')">
+    <div><div style="font-size:13px;font-weight:800">🧠 Admiral Bot (Pro)</div><div style="font-size:10px;color:#fde68a">Kemani izlab cho'ktiruvchi aqlli AI</div></div>
+    <span class="badge" style="color:#fde047">+500 🪙</span>
+  </button>
+</div>
+
+<div class="game-area" id="gameArea">
+  <div class="status" id="status">Raqib dengiziga o'q uzing!</div>
+
+  <div class="sea-wrap">
+    <div class="lbl" id="oppLbl">🎯 RAQIB DENGIZI (O'Q UZING)</div>
+    <div class="grid" id="oppGrid"></div>
+  </div>
+
+  <div style="display:flex;align-items:center;gap:12px">
+    <div class="sea-wrap">
+      <div class="lbl">🛡️ SIZNING FLOTINGIZ</div>
+      <div class="grid my" id="myGrid"></div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:7px">
+      <button class="btn" onclick="shuffleMyShips()">🔀 Kemalar joyini<br>almashtirish</button>
+      <button class="btn" style="background:rgba(255,255,255,.15)" onclick="changeMode()">⚙️ Menyu</button>
+    </div>
+  </div>
+
+  <div class="chat-box">
+    <div class="chat-log" id="chatLog"><div style="color:#7dd3fc">💬 Raqibga stiker yoki SMS yozing...</div></div>
+    <div class="stk-row">
+      <button class="stk" onclick="sendChat('💥')">💥</button>
+      <button class="stk" onclick="sendChat('🚢')">🚢</button>
+      <button class="stk" onclick="sendChat('😂')">😂</button>
+      <button class="stk" onclick="sendChat('😎')">😎</button>
+      <button class="stk" onclick="sendChat('😭')">😭</button>
+      <button class="stk" onclick="sendChat('🔥')">🔥</button>
+    </div>
+    <div class="sms-row">
+      <input class="sms-inp" id="smsInp" placeholder="Xabar yozing...">
+      <button class="sms-btn" onclick="sendSms()">➤</button>
+    </div>
+  </div>
+</div>
+
+<div style="font-size:10px;color:#7dd3fc;letter-spacing:1px;z-index:2">SILVER GAMING • NAVAL ARENA</div>
+<script>
+const DB="https://silver-gaming-850c4-default-rtdb"+".firebaseio.com";
+let myB=[],oppB=[],myView=[],oppView=[],myShips=[],oppShips=[],mode='easy',turn='p1',myRole='p1',room=null,poll=null,lastChat=0,snd=true,started=false,myName="O'yinchi",botHits=[];
+const actx=new(window.AudioContext||window.webkitAudioContext)();
+
+const sc=document.getElementById('snow'),sctx=sc.getContext('2d');sc.width=innerWidth;sc.height=innerHeight;
+let fl=Array.from({length:45},()=>({x:Math.random()*sc.width,y:Math.random()*sc.height,r:Math.random()*2+1,v:Math.random()*1.1+.4}));
+(function snow(){sctx.clearRect(0,0,sc.width,sc.height);sctx.fillStyle='rgba(255,255,255,.65)';fl.forEach(f=>{sctx.beginPath();sctx.arc(f.x,f.y,f.r,0,6.28);sctx.fill();f.y+=f.v;if(f.y>sc.height)f.y=0;});requestAnimationFrame(snow);})();
+
+window.onload=()=>{
+  const tg=window.Telegram&&window.Telegram.WebApp;
+  if(tg){tg.expand();if(tg.initDataUnsafe?.user)myName=tg.initDataUnsafe.user.first_name;}
+  const p=new URLSearchParams(location.search);
+  const inv=p.get('room')||(tg?.initDataUnsafe?.start_param?.startsWith('mb_')?tg.initDataUnsafe.start_param.slice(3):null);
+  if(inv)joinRoom(inv);
+};
+
+function beep(f,t='sine',d=.12){
+  if(!snd)return;
+  if(actx.state==='suspended')actx.resume();
+  const o=actx.createOscillator(),g=actx.createGain();
+  o.type=t;o.frequency.value=f;g.gain.setValueAtTime(.15,actx.currentTime);
+  g.gain.exponentialRampToValueAtTime(.001,actx.currentTime+d);
+  o.connect(g);g.connect(actx.destination);o.start();o.stop(actx.currentTime+d);
+}
+function toggleSnd(){snd=!snd;document.getElementById('sndBtn').innerText=snd?'🔊':'🔇';}
+
+function genFleet(){
+  let b=Array.from({length:10},()=>Array(10).fill(0)),ships=[];
+  [4,3,3,2,2,2,1,1,1,1].forEach(len=>{
+    let ok=false;
+    while(!ok){
+      let hor=Math.random()<.5,r=Math.floor(Math.random()*(hor?10:11-len)),c=Math.floor(Math.random()*(hor?11-len:10));
+      let cells=[],valid=true;
+      for(let i=0;i<len;i++){
+        let nr=r+(hor?0:i),nc=c+(hor?i:0);cells.push([nr,nc]);
+        for(let dr=-1;dr<=1;dr++)for(let dc=-1;dc<=1;dc++)if(b[nr+dr]?.[nc+dc])valid=false;
+      }
+      if(valid){cells.forEach(([nr,nc])=>b[nr][nc]=1);ships.push(cells);ok=true;}
+    }
+  });
+  return{b,ships};
+}
+
+function showArena(lbl){
+  document.getElementById('modeBox').style.display='none';
+  document.getElementById('gameArea').style.display='flex';
+  document.getElementById('oppLbl').innerText='🎯 '+lbl;
+}
+
+function shuffleMyShips(){
+  if(started){document.getElementById('status').innerText='⚠️ O\'yin boshlangandan keyin kemalar o\'zgarmaydi!';return;}
+  const f=genFleet();myB=f.b;myShips=f.ships;draw();beep(500);
+}
+
+function startBot(m){
+  mode=m;myRole='p1';room=null;clearInterval(poll);started=false;botHits=[];
+  const f1=genFleet(),f2=genFleet();
+  myB=f1.b;myShips=f1.ships;oppB=f2.b;oppShips=f2.ships;
+  myView=Array.from({length:10},()=>Array(10).fill(0));
+  oppView=Array.from({length:10},()=>Array(10).fill(0));
+  turn='p1';showArena(m==='hard'?'ADMIRAL PRO BOT DENGIZI':'KAPITAN BOT DENGIZI');
+  document.getElementById('status').innerText='🎯 Raqib dengiziga o\'q uzing!';draw();
+}
+
+async function findRandom(){
+  mode='online';beep(440);
+  const r=await fetch(DB+'/mb_queue.json').then(x=>x.json()).catch(()=>null);
+  if(r&&r.room&&Date.now()-r.t<25000){await fetch(DB+'/mb_queue.json',{method:'DELETE'});joinRoom(r.room);}
+  else{const id='r'+Math.floor(10000+Math.random()*89999);await fetch(DB+'/mb_queue.json',{method:'PUT',body:JSON.stringify({room:id,t:Date.now()})});createRoom(id);}
+}
+
+function inviteFriend(){
+  const id='f'+Math.floor(10000+Math.random()*89999);
+  createRoom(id);
+  const tg=window.Telegram&&window.Telegram.WebApp;
+  if(tg&&tg.switchInlineQuery)tg.switchInlineQuery('mb_'+id,['users']);
+  else alert('Taklif havolasi: https://t.me'+'/Silver_GamingBot?startapp=mb_'+id);
+}
+
+async function createRoom(id){
+  mode='online';room=id;myRole='p1';started=false;
+  const f=genFleet();myB=f.b;myShips=f.ships;
+  myView=Array.from({length:10},()=>Array(10).fill(0));
+  oppView=Array.from({length:10},()=>Array(10).fill(0));
+  await fetch(`${DB}/mb_rooms/${id}.json`,{method:'PUT',body:JSON.stringify({p1B:myB,p1S:myShips,p2B:null,p2S:null,v1:oppView,v2:myView,t:'p1',p1:myName,p2:'',c:null})});
+  showArena('RAQIB KUTILMOQDA...');document.getElementById('status').innerText='⏳ Raqib ulanishi kutilmoqda...';draw();startPoll();
+}
+
+async function joinRoom(id){
+  mode='online';room=id;myRole='p2';started=true;
+  const d=await fetch(`${DB}/mb_rooms/${id}.json`).then(x=>x.json());
+  if(!d)return;
+  const f=genFleet();myB=f.b;myShips=f.ships;oppB=d.p1B;oppShips=d.p1S;
+  myView=Array.from({length:10},()=>Array(10).fill(0));
+  oppView=Array.from({length:10},()=>Array(10).fill(0));
+  await fetch(`${DB}/mb_rooms/${id}.json`,{method:'PATCH',body:JSON.stringify({p2B:myB,p2S:myShips,p2:myName})});
+  showArena((d.p1||'RAQIB').toUpperCase()+' DENGIZI');startPoll();
+}
+
+function startPoll(){
+  clearInterval(poll);
+  poll=setInterval(async()=>{
+    if(!room)return;
+    const d=await fetch(`${DB}/mb_rooms/${room}.json`).then(x=>x.json()).catch(()=>null);
+    if(!d)return;
+    if(d.c&&d.c.id!==lastChat){lastChat=d.c.id;addLog(d.c.u,d.c.m);beep(620);}
+    if(myRole==='p1'&&d.p2B&&!oppB){oppB=d.p2B;oppShips=d.p2S;started=true;document.getElementById('oppLbl').innerText='🎯 '+(d.p2||'RAQIB').toUpperCase()+' DENGIZI';}
+    oppView=myRole==='p1'?d.v1:d.v2;myView=myRole==='p1'?d.v2:d.v1;turn=d.t;draw();
+    if(oppB&&!checkEnd())document.getElementById('status').innerText=turn===myRole?'🎯 Sizning zarbangiz!':'⏳ Raqib o\'q uzmoqda...';
+  },1000);
+}
+
+function changeMode(){clearInterval(poll);room=null;document.getElementById('gameArea').style.display='none';document.getElementById('modeBox').style.display='block';}
+
+function markSunk(ships,view){
+  ships.forEach(s=>{
+    if(s.every(([r,c])=>view[r][c]===2)){
+      s.forEach(([r,c])=>{for(let dr=-1;dr<=1;dr++)for(let dc=-1;dc<=1;dc++)if(view[r+dr]?.[c+dc]===0)view[r+dr][c+dc]=1;});
+    }
+  });
+}
+
+function draw(){
+  const og=document.getElementById('oppGrid'),mg=document.getElementById('myGrid');og.innerHTML='';mg.innerHTML='';
+  for(let r=0;r<10;r++)for(let c=0;c<10;c++){
+    const oc=document.createElement('div');const ov=oppView[r]?.[c]||0;
+    oc.className='c'+(ov===2?' hit':ov===1?' miss':'');
+    oc.innerText=ov===2?'✕':ov===1?'•':'';
+    oc.onclick=()=>shoot(r,c);og.appendChild(oc);
+
+    const mc=document.createElement('div');const mv=myView[r]?.[c]||0;
+    mc.className='c'+(myB[r]?.[c]?' ship':'')+(mv===2?' hit':mv===1?' miss':'');
+    mc.innerText=mv===2?'✕':mv===1?'•':'';mg.appendChild(mc);
+  }
+}
+
+async function shoot(r,c){
+  if(!oppB||turn!==myRole||oppView[r][c]!==0)return;
+  started=true;
+  if(oppB[r][c]===1){
+    oppView[r][c]=2;markSunk(oppShips,oppView);beep(180,'sawtooth',.25);
+    document.getElementById('status').innerText='🔥 ANIQ ZARBA! Yana oting!';
+  }else{
+    oppView[r][c]=1;turn=myRole==='p1'?'p2':'p1';beep(420);
+    document.getElementById('status').innerText='💦 Suvga tegdi! Raqib navbati';
+  }
+  draw();
+  if(mode==='online'&&room){
+    const patch=myRole==='p1'?{v1:oppView,t:turn}:{v2:oppView,t:turn};
+    await fetch(`${DB}/mb_rooms/${room}.json`,{method:'PATCH',body:JSON.stringify(patch)});
+    checkEnd();return;
+  }
+  if(!checkEnd()&&turn==='p2')setTimeout(botShoot,500);
+}
+
+function botShoot(){
+  let r,c;
+  if(mode==='hard'&&botHits.length){
+    const [hr,hc]=botHits[botHits.length-1];
+    const dirs=[[-1,0],[1,0],[0,-1],[0,1]].map(([dr,dc])=>[hr+dr,hc+dc]).filter(([nr,nc])=>nr>=0&&nr<10&&nc>=0&&nc<10&&myView[nr][nc]===0);
+    if(dirs.length)[r,c]=dirs[Math.floor(Math.random()*dirs.length)];
+  }
+  if(r===undefined){do{r=Math.floor(Math.random()*10);c=Math.floor(Math.random()*10);}while(myView[r][c]!==0);}
+  if(myB[r][c]===1){
+    myView[r][c]=2;botHits.push([r,c]);markSunk(myShips,myView);beep(160,'sawtooth',.25);draw();
+    if(!checkEnd())setTimeout(botShoot,500);
+  }else{
+    myView[r][c]=1;turn='p1';beep(380);draw();
+    document.getElementById('status').innerText='🎯 Sizning zarbangiz!';
+  }
+}
+
+function checkEnd(){
+  if(!oppShips||!myShips)return false;
+  const oppDead=oppShips.every(s=>s.every(([r,c])=>oppView[r][c]===2));
+  const myDead=myShips.every(s=>s.every(([r,c])=>myView[r][c]===2));
+  if(oppDead||myDead){
+    turn='end';
+    document.getElementById('status').innerText=oppDead?`🎉 G'ALABA! Barcha kemalar cho'ktirildi +${mode==='online'?400:mode==='hard'?500:150} 🪙`:'😔 Flotingiz cho\'ktirildi! Qayta o\'ynang';
+    return true;
+  }
+  return false;
+}
+
+function sendSms(){const i=document.getElementById('smsInp');if(i.value.trim()){sendChat(i.value.trim());i.value='';}}
+async function sendChat(m){addLog(myName,m);beep(680);if(mode==='online'&&room)await fetch(`${DB}/mb_rooms/${room}/c.json`,{method:'PUT',body:JSON.stringify({id:Date.now(),u:myName,m})});}
+function addLog(u,m){const l=document.getElementById('chatLog');l.innerHTML+=`<div><b style="color:#38bdf8">${u}:</b> ${m}</div>`;l.scrollTop=l.scrollHeight;}
+</script>
+</body>
+</html>
