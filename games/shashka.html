@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Shashka Royal Marble - Silver Gaming</title>
+<script>
+const s1=document.createElement('script');s1.src='https://telegram.org'+'/js/telegram-web-app.js';document.head.appendChild(s1);
+</script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,sans-serif;-webkit-tap-highlight-color:transparent}
+body{background:radial-gradient(circle at top,#1c2841 0%,#090d16 55%,#030508 100%);color:#fff;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:12px;overflow-x:hidden}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:1}
+.top{width:100%;display:flex;justify-content:space-between;align-items:center;z-index:2}
+.c-btn{width:40px;height:40px;border-radius:50%;background:linear-gradient(145deg,#2a2f3a,#0c0e12);border:1.5px solid #9ca3af;color:#fff;display:flex;align-items:center;justify-content:center;font-size:16px;text-decoration:none;box-shadow:0 4px 12px rgba(0,0,0,.7);cursor:pointer}
+.menu-wrap{width:100%;max-width:320px;display:flex;flex-direction:column;align-items:center;gap:12px;z-index:2}
+.cap-btn{width:100%;padding:12px 20px;border-radius:30px;background:linear-gradient(180deg,#374151 0%,#111827 50%,#030712 100%);border:1.5px solid #d1d5db;color:#fff;display:flex;justify-content:space-between;align-items:center;font-size:15px;font-weight:700;box-shadow:0 6px 18px rgba(0,0,0,.8),inset 0 1px 1px rgba(255,255,255,.4);cursor:pointer}
+.cap-btn:active{transform:scale(.97)}
+.cap-btn.gold{border-color:#fbbf24}
+.game-area{display:none;flex-direction:column;align-items:center;width:100%;gap:8px;z-index:2}
+.vs-bar{width:100%;max-width:332px;display:flex;justify-content:space-between;align-items:center;background:rgba(17,24,39,.88);padding:7px 14px;border-radius:16px;border:1px solid #6b7280;font-size:12px;font-weight:800}
+.status{font-size:12px;font-weight:800;color:#f3f4f6;background:linear-gradient(180deg,#374151,#111827);padding:6px 16px;border-radius:16px;border:1px solid #9ca3af}
+.board-frame{padding:8px;border-radius:16px;background:linear-gradient(135deg,#9ca3af,#374151,#d1d5db,#1f2937);box-shadow:0 18px 40px rgba(0,0,0,.85)}
+.board{display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr);width:316px;height:316px;border:2px solid #111827}
+.sq{width:100%;height:100%;display:flex;align-items:center;justify-content:center;position:relative;cursor:pointer}
+.sq.l{background:linear-gradient(135deg,#f8fafc 0%,#e2e8f0 50%,#cbd5e1 100%)}
+.sq.d{background:linear-gradient(135deg,#1f2937 0%,#0f172a 50%,#030712 100%)}
+.sq.hl::after{content:'';width:14px;height:14px;border-radius:50%;background:rgba(56,189,248,.85);box-shadow:0 0 10px #38bdf8}
+.pc{width:82%;height:82%;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;transition:.15s}
+.pc.w{background:radial-gradient(circle at 35% 35%,#ffffff 0%,#d1d5db 45%,#6b7280 75%,#e5e7eb 100%);border:2px solid #f9fafb;box-shadow:0 4px 6px rgba(0,0,0,.7),inset 0 0 0 3px #9ca3af,inset 0 0 0 6px #f3f4f6;color:#111827}
+.pc.b{background:radial-gradient(circle at 35% 35%,#374151 0%,#030712 55%,#fbbf24 85%,#b45309 100%);border:2px solid #fbbf24;box-shadow:0 4px 6px rgba(0,0,0,.8),inset 0 0 0 3px #d97706,inset 0 0 0 6px #111827;color:#fde047}
+.pc.sel{transform:scale(1.15);box-shadow:0 0 16px #38bdf8}
+.chat-box{width:100%;max-width:332px;background:rgba(17,24,39,.9);border:1px solid #4b5563;border-radius:14px;padding:7px}
+.chat-log{height:40px;overflow-y:auto;font-size:11px;color:#e5e7eb;padding:2px 4px;margin-bottom:4px}
+.stk-row{display:flex;justify-content:space-between;margin-bottom:4px}
+.stk{background:rgba(255,255,255,.08);border:none;border-radius:7px;padding:3px 7px;font-size:15px;cursor:pointer}
+.sms-row{display:flex;gap:6px}
+.sms-inp{flex:1;background:#030712;border:1px solid #4b5563;border-radius:9px;padding:6px 10px;color:#fff;font-size:12px}
+.sms-btn{background:linear-gradient(180deg,#4b5563,#1f2937);border:1px solid #9ca3af;color:#fff;padding:0 12px;border-radius:9px;font-weight:800;font-size:12px;cursor:pointer}
+</style>
+</head>
+<body>
+<canvas id="snow"></canvas>
+<div class="top">
+  <a href="../index.html" class="c-btn">←</a>
+  <div style="font-weight:800;font-size:18px;letter-spacing:1px">SHASHKA ROYAL</div>
+  <button class="c-btn" id="sndBtn" onclick="toggleSnd()">🔊</button>
+</div>
+
+<div class="menu-wrap" id="modeBox">
+  <button class="cap-btn" onclick="startBot('easy')"><span>Bot — Oson</span><span style="font-size:20px">🤖</span></button>
+  <button class="cap-btn gold" onclick="startBot('hard')"><span>Bot — Qiyin (Pro)</span><span style="font-size:20px">🧠</span></button>
+  <button class="cap-btn" onclick="findRandom()"><span>Onlayn O'yin (Random)</span><span style="font-size:20px">🌐</span></button>
+  <button class="cap-btn gold" onclick="inviteFriend()"><span>Do'stni Chaqirish (TG)</span><span style="font-size:20px">👥</span></button>
+  <button class="cap-btn" onclick="startLocal()"><span>Bitta Telefonda (2 Kishi)</span><span style="font-size:20px">⚔️</span></button>
+</div>
+
+<div class="game-area" id="gameArea">
+  <div class="vs-bar">
+    <span style="color:#e5e7eb" id="p1Name">⚪ Kumush (Siz)</span>
+    <span style="color:#9ca3af">VS</span>
+    <span style="color:#fbbf24" id="p2Name">🟡 Qora-Oltin</span>
+  </div>
+  <div class="status" id="status">Kumush donalar navbati</div>
+  <div class="board-frame"><div class="board" id="board"></div></div>
+
+  <div class="chat-box">
+    <div class="chat-log" id="chatLog"><div style="color:#9ca3af">💬 Raqibga stiker yoki SMS yozing...</div></div>
+    <div class="stk-row">
+      <button class="stk" onclick="sendChat('😂')">😂</button>
+      <button class="stk" onclick="sendChat('🔥')">🔥</button>
+      <button class="stk" onclick="sendChat('😎')">😎</button>
+      <button class="stk" onclick="sendChat('👏')">👏</button>
+      <button class="stk" onclick="sendChat('😭')">😭</button>
+      <button class="stk" onclick="sendChat('👑')">👑</button>
+    </div>
+    <div class="sms-row">
+      <input class="sms-inp" id="smsInp" placeholder="Xabar yozing...">
+      <button class="sms-btn" onclick="sendSms()">➤</button>
+    </div>
+  </div>
+
+  <div style="display:flex;gap:8px;width:332px">
+    <button class="cap-btn" style="padding:9px;justify-content:center;font-size:12px" onclick="resetMatch()">🔄 Qayta</button>
+    <button class="cap-btn" style="padding:9px;justify-content:center;font-size:12px" onclick="changeMode()">⚙️ Menyu</button>
+  </div>
+</div>
+
+<div style="font-size:10px;color:#9ca3af;letter-spacing:1px;z-index:2">SILVER GAMING • MARBLE EDITION</div>
+<script>
+const DB="https://silver-gaming-850c4-default-rtdb"+".firebaseio.com";
+let bd=[],turn='w',sel=null,moves=[],mode='easy',myCol='w',room=null,poll=null,lastChat=0,snd=true,myName="O'yinchi";
+const actx=new(window.AudioContext||window.webkitAudioContext)();
+
+const sc=document.getElementById('snow'),sctx=sc.getContext('2d');sc.width=innerWidth;sc.height=innerHeight;
+let fl=Array.from({length:45},()=>({x:Math.random()*sc.width,y:Math.random()*sc.height,r:Math.random()*2.2+1,v:Math.random()*1.1+.4}));
+(function snow(){sctx.clearRect(0,0,sc.width,sc.height);sctx.fillStyle='rgba(255,255,255,.65)';fl.forEach(f=>{sctx.beginPath();sctx.arc(f.x,f.y,f.r,0,6.28);sctx.fill();f.y+=f.v;if(f.y>sc.height)f.y=0;});requestAnimationFrame(snow);})();
+
+window.onload=()=>{
+  const tg=window.Telegram&&window.Telegram.WebApp;
+  if(tg){tg.expand();if(tg.initDataUnsafe?.user)myName=tg.initDataUnsafe.user.first_name;}
+  const p=new URLSearchParams(location.search);
+  const inv=p.get('room')||(tg?.initDataUnsafe?.start_param?.startsWith('sh_')?tg.initDataUnsafe.start_param.slice(3):null);
+  if(inv)joinRoom(inv,'b');
+};
+
+function beep(f,d=.1){
+  if(!snd)return;
+  if(actx.state==='suspended')actx.resume();
+  const o=actx.createOscillator(),g=actx.createGain();
+  o.frequency.value=f;g.gain.setValueAtTime(.14,actx.currentTime);
+  g.gain.exponentialRampToValueAtTime(.001,actx.currentTime+d);
+  o.connect(g);g.connect(actx.destination);o.start();o.stop(actx.currentTime+d);
+}
+function toggleSnd(){snd=!snd;document.getElementById('sndBtn').innerText=snd?'🔊':'🔇';}
+
+function initBd(){
+  bd=Array.from({length:8},()=>Array(8).fill(null));
+  for(let r=0;r<8;r++)for(let c=0;c<8;c++)if((r+c)%2===1){
+    if(r<3)bd[r][c]={c:'b',k:false};
+    else if(r>4)bd[r][c]={c:'w',k:false};
+  }
+}
+
+function showArena(p2){
+  document.getElementById('modeBox').style.display='none';
+  document.getElementById('gameArea').style.display='flex';
+  document.getElementById('p1Name').innerText='⚪ '+myName;
+  document.getElementById('p2Name').innerText='🟡 '+p2;
+}
+
+function startBot(m){mode=m;myCol='w';room=null;clearInterval(poll);showArena(m==='hard'?'Pro Bot':'Bot');resetMatch();}
+function startLocal(){mode='local';myCol='w';room=null;clearInterval(poll);showArena('2-O\'yinchi');resetMatch();}
+
+async function findRandom(){
+  mode='online';beep(440);
+  const r=await fetch(DB+'/sh_queue.json').then(x=>x.json()).catch(()=>null);
+  if(r&&r.room&&Date.now()-r.t<25000){await fetch(DB+'/sh_queue.json',{method:'DELETE'});joinRoom(r.room,'b');}
+  else{const id='r'+Math.floor(10000+Math.random()*89999);await fetch(DB+'/sh_queue.json',{method:'PUT',body:JSON.stringify({room:id,t:Date.now()})});createRoom(id,'Raqib kutilmoqda...');}
+}
+
+function inviteFriend(){
+  const id='f'+Math.floor(10000+Math.random()*89999);
+  createRoom(id,'Do\'st kutilmoqda...');
+  const tg=window.Telegram&&window.Telegram.WebApp;
+  if(tg&&tg.switchInlineQuery)tg.switchInlineQuery('sh_'+id,['users']);
+  else alert('Taklif havolasi: https://t.me'+'/Silver_GamingBot?startapp=sh_'+id);
+}
+
+async function createRoom(id,wt){
+  mode='online';room=id;myCol='w';initBd();turn='w';
+  await fetch(`${DB}/sh_rooms/${id}.json`,{method:'PUT',body:JSON.stringify({b:bd,t:'w',p1:myName,p2:'',c:null})});
+  showArena(wt);document.getElementById('status').innerText='⏳ '+wt;draw();startPoll();
+}
+
+async function joinRoom(id,col){
+  mode='online';room=id;myCol=col;
+  const d=await fetch(`${DB}/sh_rooms/${id}.json`).then(x=>x.json());
+  if(!d)return;
+  await fetch(`${DB}/sh_rooms/${id}/p2.json`,{method:'PUT',body:JSON.stringify(myName)});
+  showArena(d.p1||'Raqib');startPoll();
+}
+
+function startPoll(){
+  clearInterval(poll);
+  poll=setInterval(async()=>{
+    if(!room)return;
+    const d=await fetch(`${DB}/sh_rooms/${room}.json`).then(x=>x.json()).catch(()=>null);
+    if(!d)return;
+    if(d.p2&&myCol==='w')document.getElementById('p2Name').innerText='🟡 '+d.p2;
+    if(d.c&&d.c.id!==lastChat){lastChat=d.c.id;addLog(d.c.u,d.c.m);beep(620);}
+    if(JSON.stringify(d.b)!==JSON.stringify(bd)||d.t!==turn){
+      bd=d.b;turn=d.t;sel=null;moves=[];draw();
+      document.getElementById('status').innerText=!d.p2?'⏳ Raqib kutilmoqda...':turn===myCol?'Sizning navbatingiz':'Raqib o\'ylamoqda...';
+    }
+  },1000);
+}
+
+function changeMode(){clearInterval(poll);room=null;document.getElementById('gameArea').style.display='none';document.getElementById('modeBox').style.display='flex';}
+async function resetMatch(){
+  initBd();turn='w';sel=null;moves=[];
+  if(mode==='online'&&room)await fetch(`${DB}/sh_rooms/${room}.json`,{method:'PATCH',body:JSON.stringify({b:bd,t:'w'})});
+  else{document.getElementById('status').innerText='Kumush donalar navbati';draw();}
+}
+
+function getMoves(r,c,b=bd){
+  const p=b[r][c];if(!p)return[];
+  let res=[],caps=[];
+  const dirs=p.k?[[-1,-1],[-1,1],[1,-1],[1,1]]:p.c==='w'?[[-1,-1],[-1,1]]:[[1,-1],[1,1]];
+  const allDirs=[[-1,-1],[-1,1],[1,-1],[1,1]];
+  allDirs.forEach(([dr,dc])=>{
+    let nr=r+dr,nc=c+dc,jr=r+dr*2,jc=c+dc*2;
+    if(jr>=0&&jr<8&&jc>=0&&jc<8&&b[nr][nc]&&b[nr][nc].c!==p.c&&!b[jr][jc])caps.push({r:jr,c:jc,cr:nr,cc:nc});
+  });
+  if(caps.length)return caps;
+  dirs.forEach(([dr,dc])=>{
+    let nr=r+dr,nc=c+dc;
+    if(nr>=0&&nr<8&&nc>=0&&nc<8&&!b[nr][nc])res.push({r:nr,c:nc});
+  });
+  return res;
+}
+
+function draw(){
+  const el=document.getElementById('board');el.innerHTML='';
+  for(let r=0;r<8;r++)for(let c=0;c<8;c++){
+    const sq=document.createElement('div');
+    const isHl=moves.some(m=>m.r===r&&m.c===c);
+    sq.className='sq '+((r+c)%2===0?'l':'d')+(isHl?' hl':'');
+    const p=bd[r][c];
+    if(p){
+      const pc=document.createElement('div');
+      pc.className='pc '+p.c+(sel&&sel.r===r&&sel.c===c?' sel':'');
+      pc.innerText=p.k?'👑':'';
+      sq.appendChild(pc);
+    }
+    sq.onclick=()=>tap(r,c);el.appendChild(sq);
+  }
+}
+
+async function tap(r,c){
+  if(mode==='online'&&turn!==myCol)return;
+  if((mode==='easy'||mode==='hard')&&turn!=='w')return;
+  const mv=moves.find(m=>m.r===r&&m.c===c);
+  if(mv&&sel){
+    const p=bd[sel.r][sel.c];bd[sel.r][sel.c]=null;bd[r][c]=p;
+    if(mv.cr!==undefined){bd[mv.cr][mv.cc]=null;beep(650);}else beep(460);
+    if((p.c==='w'&&r===0)||(p.c==='b'&&r===7))p.k=true;
+    sel=null;moves=[];turn=turn==='w'?'b':'w';draw();
+    if(checkWin())return;
+    if(mode==='online'&&room)await fetch(`${DB}/sh_rooms/${room}.json`,{method:'PATCH',body:JSON.stringify({b:bd,t:turn})});
+    else if(mode==='local')document.getElementById('status').innerText=turn==='w'?'Kumush navbati':'Qora-Oltin navbati';
+    else{document.getElementById('status').innerText='Bot o\'ylamoqda...';setTimeout(botTurn,450);}
+    return;
+  }
+  const p=bd[r][c];
+  if(p&&p.c===turn){sel={r,c};moves=getMoves(r,c);beep(380);draw();}
+}
+
+function botTurn(){
+  let all=[];
+  for(let r=0;r<8;r++)for(let c=0;c<8;c++)if(bd[r][c]?.c==='b')getMoves(r,c).forEach(m=>all.push({fr:r,fc:c,m}));
+  if(!all.length){checkWin();return;}
+  const caps=all.filter(x=>x.m.cr!==undefined);
+  const pick=caps.length?caps[0]:all[Math.floor(Math.random()*all.length)];
+  const p=bd[pick.fr][pick.fc];bd[pick.fr][pick.fc]=null;bd[pick.m.r][pick.m.c]=p;
+  if(pick.m.cr!==undefined)bd[pick.m.cr][pick.m.cc]=null;
+  if(pick.m.r===7)p.k=true;
+  turn='w';beep(340);draw();
+  if(!checkWin())document.getElementById('status').innerText='Sizning navbatingiz';
+}
+
+function checkWin(){
+  let w=0,b=0;
+  for(let r=0;r<8;r++)for(let c=0;c<8;c++){if(bd[r][c]?.c==='w')w++;if(bd[r][c]?.c==='b')b++;}
+  if(!w||!b){document.getElementById('status').innerText=!b?'🎉 KUMUSH G\'ALABA QOZONDI! +400 🪙':'🏆 QORA-OLTIN G\'ALABA QOZONDI!';return true;}
+  return false;
+}
+
+function sendSms(){const i=document.getElementById('smsInp');if(i.value.trim()){sendChat(i.value.trim());i.value='';}}
+async function sendChat(m){addLog(myName,m);beep(680);if(mode==='online'&&room)await fetch(`${DB}/sh_rooms/${room}/c.json`,{method:'PUT',body:JSON.stringify({id:Date.now(),u:myName,m})});}
+function addLog(u,m){const l=document.getElementById('chatLog');l.innerHTML+=`<div><b style="color:#fbbf24">${u}:</b> ${m}</div>`;l.scrollTop=l.scrollHeight;}
+</script>
+</body>
+</html>
