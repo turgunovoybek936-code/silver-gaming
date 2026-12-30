@@ -3,24 +3,27 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>So'z Top - Silver Gaming</title>
+<title>So'z Top Krossvord - Silver Gaming</title>
 <script>
 const s1=document.createElement('script');s1.src='https://telegram.org'+'/js/telegram-web-app.js';document.head.appendChild(s1);
 </script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,sans-serif;-webkit-tap-highlight-color:transparent;user-select:none}
-body{background:radial-gradient(circle at top,#1c2841 0%,#090d16 55%,#030508 100%);color:#fff;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:14px;overflow:hidden}
+body{background:radial-gradient(circle at top,#1c2841 0%,#090d16 55%,#030508 100%);color:#fff;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:12px;overflow:hidden}
 #snow{position:fixed;inset:0;pointer-events:none;z-index:1}
 .top{width:100%;display:flex;justify-content:space-between;align-items:center;z-index:2}
 .c-btn{width:42px;height:42px;border-radius:50%;background:linear-gradient(145deg,#2a2f3a,#0c0e12);border:1.5px solid #9ca3af;color:#fff;display:flex;align-items:center;justify-content:center;font-size:17px;text-decoration:none;box-shadow:0 4px 12px rgba(0,0,0,.7);cursor:pointer}
 .lvl-pill{background:linear-gradient(180deg,#374151,#111827);border:1.5px solid #fbbf24;padding:7px 20px;border-radius:22px;font-size:15px;font-weight:900;color:#fde047;letter-spacing:1px;box-shadow:0 4px 15px rgba(251,191,36,.25)}
-.words-box{width:100%;max-width:340px;background:rgba(17,24,39,.85);border:1.5px solid #9ca3af;border-radius:20px;padding:14px;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px;min-height:150px;z-index:2;box-shadow:0 12px 30px rgba(0,0,0,.6)}
-.w-group{display:flex;gap:5px}
-.cell{width:36px;height:38px;border-radius:9px;background:#030712;border:1.5px solid #4b5563;display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:900;color:transparent;transition:.25s}
-.cell.open{background:linear-gradient(135deg,#059669,#10b981);border-color:#6ee7b7;color:#fff;transform:scale(1.05)}
-.cur-word{height:34px;padding:4px 20px;border-radius:16px;background:rgba(251,191,36,.18);border:1.5px solid #fbbf24;color:#fde047;font-size:18px;font-weight:900;letter-spacing:4px;display:flex;align-items:center;justify-content:center;min-width:110px;z-index:2}
+.cw-box{background:rgba(17,24,39,.88);border:1.5px solid #9ca3af;border-radius:20px;padding:10px;display:flex;align-items:center;justify-content:center;z-index:2;box-shadow:0 12px 30px rgba(0,0,0,.65)}
+.cw-grid{display:grid;gap:4px}
+.cw-cell{width:34px;height:34px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:900}
+.cw-cell.empty{background:transparent}
+.cw-cell.slot{background:#030712;border:1.5px solid #4b5563;color:transparent;transition:.25s}
+.cw-cell.hint{background:rgba(251,191,36,.16);border:1.5px solid #fbbf24;color:#fde047}
+.cw-cell.open{background:linear-gradient(135deg,#059669,#10b981);border-color:#6ee7b7;color:#fff;transform:scale(1.04)}
+.cur-word{height:32px;padding:4px 20px;border-radius:16px;background:rgba(251,191,36,.18);border:1.5px solid #fbbf24;color:#fde047;font-size:17px;font-weight:900;letter-spacing:4px;display:flex;align-items:center;justify-content:center;min-width:110px;z-index:2}
 .mid-row{display:flex;align-items:center;justify-content:space-between;width:100%;max-width:330px;z-index:2}
-.wheel-wrap{position:relative;width:215px;height:215px;border-radius:50%;background:radial-gradient(circle,#1f2937,#090d16);border:2.5px solid #d1d5db;box-shadow:0 12px 30px rgba(0,0,0,.85),inset 0 0 18px rgba(255,255,255,.12);touch-action:none}
+.wheel-wrap{position:relative;width:210px;height:210px;border-radius:50%;background:radial-gradient(circle,#1f2937,#090d16);border:2.5px solid #d1d5db;box-shadow:0 12px 30px rgba(0,0,0,.85),inset 0 0 18px rgba(255,255,255,.12);touch-action:none}
 #lineCv{position:absolute;inset:0;pointer-events:none}
 .l-btn{position:absolute;width:48px;height:48px;margin:-24px 0 0 -24px;border-radius:50%;background:linear-gradient(180deg,#ffffff,#cbd5e1);border:2px solid #fff;color:#0f172a;font-size:21px;font-weight:900;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 10px rgba(0,0,0,.6);transition:.1s}
 .l-btn.act{background:linear-gradient(135deg,#f59e0b,#fbbf24);color:#000;transform:scale(1.16);border-color:#fef08a}
@@ -33,10 +36,10 @@ body{background:radial-gradient(circle at top,#1c2841 0%,#090d16 55%,#030508 100
 <div class="top">
   <a href="../index.html" class="c-btn">←</a>
   <div class="lvl-pill" id="lvlTxt">LEVEL 1</div>
-  <button class="c-btn" id="musBtn" onclick="toggleMus()">🎵</button>
+  <button class="c-btn" id="sndBtn" onclick="toggleSnd()">🔊</button>
 </div>
 
-<div class="words-box" id="wordsBox"></div>
+<div class="cw-box"><div class="cw-grid" id="cwGrid"></div></div>
 
 <div class="cur-word" id="curWord">SO'Z YASANG</div>
 
@@ -48,7 +51,7 @@ body{background:radial-gradient(circle at top,#1c2841 0%,#090d16 55%,#030508 100
 <div class="mid-row" id="ctrlRow">
   <button class="c-btn" onclick="shuffleWheel()" title="Aralashtirish">🔀</button>
   <div class="wheel-wrap" id="wheel">
-    <canvas id="lineCv" width="215" height="215"></canvas>
+    <canvas id="lineCv" width="210" height="210"></canvas>
   </div>
   <button class="c-btn" style="border-color:#fbbf24" onclick="hintChar()" title="Harf ochish">💡</button>
 </div>
@@ -56,24 +59,20 @@ body{background:radial-gradient(circle at top,#1c2841 0%,#090d16 55%,#030508 100
 <div style="font-size:10px;color:#9ca3af;letter-spacing:1px;z-index:2">SILVER GAMING • SO'Z TOP</div>
 <script>
 const LEVELS=[
-  {l:['N','O','N'],w:['NON','ON']},
-  {l:['Q','O','R'],w:['QOR','OR']},
-  {l:['K','U','N'],w:['KUN','UN']},
-  {l:['B','O','G'],w:['BOG','OG']},
-  {l:['Q','A','R','I'],w:['QARI','ARI','QIR','ARIQ']},
-  {l:['O','L','M','A'],w:['OLMA','OLA','MOL','LOM']},
-  {l:['K','O','Z','A'],w:['KOZA','KOZ','OZA','ZAK']},
-  {l:['T','O','G','A'],w:['TOGA','TOG','OTA','GOT']},
-  {l:['B','A','H','O','R'],w:['BAHOR','BAHO','BOR','HAR','OR']},
-  {l:['K','I','T','O','B'],w:['KITOB','TOK','BOT','BIT','BOK']},
-  {l:['Q','A','L','A','M'],w:['QALAM','QALA','ALAM','MAL','QAL']},
-  {l:['V','A','T','A','N'],w:['VATAN','VAT','TAN','ANA','TAV']},
-  {l:['D','A','R','Y','O'],w:['DARYO','YOR','DOR','ODA','OY']},
-  {l:['O','S','M','O','N'],w:['OSMON','SON','MOS','NOM','ON']},
-  {l:['O','L','T','I','N'],w:['OLTIN','OLTI','TIL','TON','LOT']}
+  {l:['N','O','N'],rows:3,cols:3,w:[{t:'NON',r:0,c:0,d:'H'},{t:'ON',r:1,c:1,d:'V'}],h:['0_0','2_1']},
+  {l:['Q','O','R'],rows:3,cols:3,w:[{t:'QOR',r:0,c:0,d:'H'},{t:'OR',r:0,c:1,d:'V'}],h:['0_0','1_1']},
+  {l:['K','U','N'],rows:3,cols:3,w:[{t:'KUN',r:0,c:0,d:'V'},{t:'UN',r:1,c:0,d:'H'}],h:['0_0','1_1']},
+  {l:['Q','A','R','I'],rows:4,cols:4,w:[{t:'QARI',r:0,c:0,d:'H'},{t:'QIR',r:0,c:0,d:'V'},{t:'ARI',r:0,c:1,d:'V'},{t:'ARIQ',r:3,c:0,d:'H'}],h:['0_0','1_1','3_3']},
+  {l:['O','L','M','A'],rows:4,cols:4,w:[{t:'OLMA',r:0,c:0,d:'H'},{t:'OLA',r:0,c:0,d:'V'},{t:'MOL',r:0,c:2,d:'V'},{t:'LOM',r:2,c:1,d:'H'}],h:['0_0','1_2','2_1']},
+  {l:['K','O','Z','A'],rows:4,cols:4,w:[{t:'KOZA',r:0,c:0,d:'H'},{t:'KOZ',r:0,c:0,d:'V'},{t:'OZA',r:0,c:1,d:'V'}],h:['0_0','1_1']},
+  {l:['B','A','H','O','R'],rows:5,cols:5,w:[{t:'BAHOR',r:0,c:0,d:'H'},{t:'BAHO',r:0,c:0,d:'V'},{t:'BOR',r:2,c:0,d:'H'},{t:'HAR',r:0,c:2,d:'V'}],h:['0_0','0_4','2_2']},
+  {l:['K','I','T','O','B'],rows:5,cols:5,w:[{t:'KITOB',r:0,c:0,d:'H'},{t:'TOK',r:0,c:2,d:'V'},{t:'BOT',r:0,c:4,d:'V'},{t:'BIT',r:2,c:1,d:'H'}],h:['0_0','0_4','2_1']},
+  {l:['Q','A','L','A','M'],rows:5,cols:5,w:[{t:'QALAM',r:0,c:0,d:'H'},{t:'QALA',r:0,c:0,d:'V'},{t:'ALAM',r:1,c:0,d:'H'},{t:'MAL',r:0,c:4,d:'V'}],h:['0_0','1_3','2_4']},
+  {l:['V','A','T','A','N'],rows:5,cols:5,w:[{t:'VATAN',r:0,c:0,d:'H'},{t:'VAT',r:0,c:0,d:'V'},{t:'TAN',r:0,c:2,d:'V'},{t:'ANA',r:2,c:1,d:'H'}],h:['0_0','0_4','2_1']},
+  {l:['O','L','T','I','N'],rows:5,cols:5,w:[{t:'OLTIN',r:0,c:0,d:'H'},{t:'OLTI',r:0,c:0,d:'V'},{t:'TIL',r:0,c:2,d:'V'},{t:'TON',r:2,c:0,d:'H'}],h:['0_0','0_4','2_2']}
 ];
 
-let lvl=Number(localStorage.getItem('sg_sz_lvl')||0),found=[],opened={},nodes=[],sel=[],drag=false,musOn=true,musTimer=null;
+let lvl=Number(localStorage.getItem('sg_sz_lvl')||0),found=[],hints={},nodes=[],sel=[],drag=false,snd=true;
 const actx=new(window.AudioContext||window.webkitAudioContext)();
 
 const sc=document.getElementById('snow'),sctx=sc.getContext('2d');sc.width=innerWidth;sc.height=innerHeight;
@@ -82,76 +81,83 @@ let fl=Array.from({length:45},()=>({x:Math.random()*sc.width,y:Math.random()*sc.
 
 window.onload=()=>{
   const tg=window.Telegram&&window.Telegram.WebApp;if(tg)tg.expand();
-  loadLvl();startMus();
+  loadLvl();
 };
 
-function tone(f,d=.25,v=.08){
-  if(!musOn)return;
+function tone(f,d=.15,v=.1){
+  if(!snd)return;
   if(actx.state==='suspended')actx.resume();
   const o=actx.createOscillator(),g=actx.createGain();
   o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(v,actx.currentTime);
   g.gain.exponentialRampToValueAtTime(.0001,actx.currentTime+d);
   o.connect(g);g.connect(actx.destination);o.start();o.stop(actx.currentTime+d);
 }
-function startMus(){
-  const notes=[261.6,329.6,392.0,523.2,493.8,392.0,329.6,293.6];let idx=0;
-  clearInterval(musTimer);
-  musTimer=setInterval(()=>{if(musOn)tone(notes[idx++%notes.length],.9,.035);},950);
-}
-function toggleMus(){musOn=!musOn;document.getElementById('musBtn').innerText=musOn?'🎵':'🔇';}
+function toggleSnd(){snd=!snd;document.getElementById('sndBtn').innerText=snd?'🔊':'🔇';}
 
 function loadLvl(){
   if(lvl>=LEVELS.length)lvl=0;
-  const cur=LEVELS[lvl];found=[];opened={};
+  const cur=LEVELS[lvl];found=[];hints={};
+  cur.h.forEach(k=>hints[k]=true);
   document.getElementById('lvlTxt').innerText='LEVEL '+(lvl+1);
   document.getElementById('winBar').style.display='none';
   document.getElementById('ctrlRow').style.display='flex';
   document.getElementById('curWord').innerText="SO'Z YASANG";
-  drawWords();buildWheel([...cur.l]);
+  drawCw();buildWheel([...cur.l]);
 }
 
-function drawWords(){
-  const box=document.getElementById('wordsBox');box.innerHTML='';
-  LEVELS[lvl].w.forEach((word,wi)=>{
-    const g=document.createElement('div');g.className='w-group';
-    word.split('').forEach((ch,ci)=>{
-      const c=document.createElement('div');
-      const isOp=found.includes(word)||opened[wi+'_'+ci];
-      c.className='cell'+(isOp?' open':'');
-      c.innerText=ch;g.appendChild(c);
+function drawCw(){
+  const cur=LEVELS[lvl];
+  const g=document.getElementById('cwGrid');
+  g.style.gridTemplateColumns=`repeat(${cur.cols},34px)`;
+  g.style.gridTemplateRows=`repeat(${cur.rows},34px)`;
+  let map={};
+  cur.w.forEach(wo=>{
+    const isF=found.includes(wo.t);
+    wo.t.split('').forEach((ch,i)=>{
+      const rr=wo.r+(wo.d==='V'?i:0),cc=wo.c+(wo.d==='H'?i:0),key=rr+'_'+cc;
+      if(!map[key])map[key]={ch,open:false,hint:false};
+      if(isF)map[key].open=true;
+      if(hints[key])map[key].hint=true;
     });
-    box.appendChild(g);
   });
+  g.innerHTML='';
+  for(let r=0;r<cur.rows;r++)for(let c=0;c<cur.cols;c++){
+    const d=document.createElement('div');
+    const info=map[r+'_'+c];
+    if(!info)d.className='cw-cell empty';
+    else{
+      d.className='cw-cell '+(info.open?'open':info.hint?'hint':'slot');
+      d.innerText=(info.open||info.hint)?info.ch:'';
+    }
+    g.appendChild(d);
+  }
 }
 
 function buildWheel(letters){
   const w=document.getElementById('wheel');
   w.querySelectorAll('.l-btn').forEach(x=>x.remove());
-  nodes=[];const n=letters.length,rad=72,cx=107.5,cy=107.5;
+  nodes=[];const n=letters.length,rad=70,cx=105,cy=105;
   letters.forEach((ch,i)=>{
     const ang=(i*2*Math.PI/n)-(Math.PI/2);
     const x=cx+rad*Math.cos(ang),y=cy+rad*Math.sin(ang);
     const b=document.createElement('div');b.className='l-btn';
     b.style.left=x+'px';b.style.top=y+'px';b.innerText=ch;
-    w.appendChild(b);nodes.push({el:b,ch,x,y,i});
+    w.appendChild(b);nodes.push({el:b,ch,x,y});
   });
 }
 
 function shuffleWheel(){
   const arr=[...LEVELS[lvl].l].sort(()=>Math.random()-.5);
-  buildWheel(arr);tone(520,.15,.1);
+  buildWheel(arr);tone(500,.1,.08);
 }
 
 function hintChar(){
-  const ws=LEVELS[lvl].w;
-  for(let wi=0;wi<ws.length;wi++){
-    if(found.includes(ws[wi]))continue;
-    for(let ci=0;ci<ws[wi].length;ci++){
-      if(!opened[wi+'_'+ci]){
-        opened[wi+'_'+ci]=true;tone(660,.2,.12);drawWords();
-        if(ws[wi].split('').every((_,k)=>opened[wi+'_'+k])){found.push(ws[wi]);checkWin();}
-        return;
-      }
+  const cur=LEVELS[lvl];
+  for(let wo of cur.w){
+    if(found.includes(wo.t))continue;
+    for(let i=0;i<wo.t.length;i++){
+      const k=(wo.r+(wo.d==='V'?i:0))+'_'+(wo.c+(wo.d==='H'?i:0));
+      if(!hints[k]){hints[k]=true;tone(650,.15,.1);drawCw();return;}
     }
   }
 }
@@ -170,10 +176,10 @@ function onMove(e){
   const p=getPos(e);
   nodes.forEach(n=>{
     if(!sel.includes(n)&&Math.hypot(p.x-n.x,p.y-n.y)<26){
-      sel.push(n);n.el.classList.add('act');tone(400+sel.length*65,.12,.1);
+      sel.push(n);n.el.classList.add('act');tone(420+sel.length*60,.08,.09);
     }
   });
-  ctx.clearRect(0,0,215,215);
+  ctx.clearRect(0,0,210,210);
   if(sel.length){
     ctx.strokeStyle='#fbbf24';ctx.lineWidth=7;ctx.lineCap='round';ctx.lineJoin='round';
     ctx.beginPath();ctx.moveTo(sel[0].x,sel[0].y);
@@ -183,15 +189,18 @@ function onMove(e){
 }
 
 function onEnd(){
-  if(!drag)return;drag=false;ctx.clearRect(0,0,215,215);
+  if(!drag)return;drag=false;ctx.clearRect(0,0,210,210);
   const word=sel.map(n=>n.ch).join('');
   sel.forEach(n=>n.el.classList.remove('act'));sel=[];
-  const target=LEVELS[lvl].w;
+  const target=LEVELS[lvl].w.map(x=>x.t);
   if(target.includes(word)&&!found.includes(word)){
-    found.push(word);drawWords();
-    [523,659,784].forEach((f,i)=>setTimeout(()=>tone(f,.18,.12),i*70));
+    found.push(word);drawCw();
+    [523,659,784].forEach((f,i)=>setTimeout(()=>tone(f,.14,.1),i*60));
     document.getElementById('curWord').innerText='✅ '+word;
-    checkWin();
+    if(found.length===target.length){
+      document.getElementById('ctrlRow').style.display='none';
+      document.getElementById('winBar').style.display='flex';
+    }
   }else{
     document.getElementById('curWord').innerText=word?'❌ '+word:"SO'Z YASANG";
   }
@@ -204,16 +213,7 @@ wheelEl.addEventListener('mousedown',e=>{drag=true;onMove(e);});
 window.addEventListener('mousemove',onMove);
 window.addEventListener('mouseup',onEnd);
 
-function checkWin(){
-  if(found.length===LEVELS[lvl].w.length){
-    document.getElementById('ctrlRow').style.display='none';
-    document.getElementById('winBar').style.display='flex';
-  }
-}
-
-function nextLvl(){
-  lvl++;localStorage.setItem('sg_sz_lvl',lvl);loadLvl();
-}
+function nextLvl(){lvl++;localStorage.setItem('sg_sz_lvl',lvl);loadLvl();}
 </script>
 </body>
 </html>
